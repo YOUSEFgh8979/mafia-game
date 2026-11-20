@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>المافيا الجماعية</title>
+  <meta name="theme-color" content="#071224" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مافيا" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+
+  <style>
+    :root {
+      --bg-top: #102542;
+      --bg-mid: #071224;
+      --bg-bot: #030812;
+      --card: rgba(15, 29, 54, 0.86);
+      --border: rgba(148, 163, 184, 0.22);
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-mid) 62%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top, 8px);
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 8px));
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .gold-glow { box-shadow: 0 0 24px rgba(245, 158, 11, 0.34); }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16; }
+    .btn-sky { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-rose { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
+    .btn-indigo { background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff; }
+    .btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-lg { width: 100%; padding: 15px 18px; font-size: 18px; border-radius: 16px; }
+    .btn-md { padding: 11px 15px; font-size: 14px; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+
+    .input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(6, 13, 27, 0.92);
+      border: 1px solid #475569;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--gold); }
+
+    .net-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(4, 10, 22, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .center-screen {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .logo-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #172a4a, #060e1d);
+      border: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .title-main { font-size: 46px; font-weight: 900; margin: 0; letter-spacing: 1px; }
+    .subtitle { color: #fbbf24; font-size: 14px; margin: 4px 0 24px; font-weight: 700; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    @media (max-width: 580px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .row-gap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stack { display: flex; flex-direction: column; gap: 13px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .badge-gold { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-sky { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-rose { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-indigo { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.45); }
+
+    .portrait-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #081225;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .role-card-frame {
+      background: linear-gradient(145deg, #13284c, #09152a);
+      border: 2px solid var(--gold-dark);
+      border-radius: 24px;
+      padding: 20px 15px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    }
+    .card-portrait-lg {
+      width: 116px;
+      height: 116px;
+      margin: 10px auto;
+      border-radius: 22px;
+      background: #060f1f;
+      border: 2px solid rgba(245, 158, 11, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .tooltip-wrap { position: relative; display: inline-block; }
+    .tooltip-bubble {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: #f59e0b;
+      color: #090d16;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 8px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 40;
+      animation: bounceTip 1.4s infinite;
+    }
+    @keyframes bounceTip {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.85);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0d1b33;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fcd34d;
+      border: 1px solid #f59e0b;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 200;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .timer-box {
+      background: #050c1a;
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      border-radius: 16px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 88px;
+    }
+    .timer-num { font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+
+    .target-chip {
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .target-chip.selected-rose { background: #e11d48; border-color: #fb7185; color: #fff; }
+    .target-chip.selected-gold { background: #f59e0b; border-color: #fde68a; color: #090d16; }
+    .target-chip.selected-emerald { background: #10b981; border-color: #6ee7b7; color: #052e16; }
+    .target-chip.selected-sky { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+
+    .player-row {
+      background: rgba(7, 15, 30, 0.9);
+      border: 1px solid #26354d;
+      border-radius: 15px;
+      padding: 11px;
+    }
+    .player-row.dead { opacity: 0.56; border-color: rgba(244, 63, 94, 0.35); }
+    .narration-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(15, 29, 54, 0.9));
+      border: 2px solid rgba(245, 158, 11, 0.6);
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .secret-box {
+      background: rgba(69, 10, 20, 0.45);
+      border: 1px dashed rgba(244, 63, 94, 0.6);
+      border-radius: 14px;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط حالة الاتصال المباشر -->
+  <div class="net-bar">
+    <div id="net-status-text" style="font-weight:800; color:#fcd34d;">🟡 جاري الاتصال بسيرفر الغرف...</div>
+    <button class="btn btn-slate btn-sm" style="padding:4px 9px; font-size:11px;" onclick="reconnectBroker(true)">🔄 إعادة اتصال</button>
+  </div>
+
+  <main class="container">
+
+    <!-- 1. القائمة الرئيسية -->
+    <section id="screen-main" class="center-screen">
+      <div class="logo-circle gold-glow">
+        <svg viewBox="0 0 120 120" width="108" height="108">
+          <ellipse cx="60" cy="48" rx="46" ry="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+          <path d="M34 48 L40 22 Q60 15 80 22 L86 48 Z" fill="#0b1324" stroke="#f59e0b" stroke-width="2.5"/>
+          <rect x="37" y="40" width="46" height="6" fill="#dc2626"/>
+          <circle cx="60" cy="74" r="22" fill="#09101f" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M44 68 L56 71 L53 76 L43 73 Z" fill="#f59e0b"/>
+          <path d="M76 68 L64 71 L67 76 L77 73 Z" fill="#f59e0b"/>
+          <path d="M48 86 Q60 93 72 86" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="title-main">مافيا</h1>
+      <p class="subtitle">الغموض • التحقيق • البقاء للأذكى</p>
+
+      <div class="stack" style="width:100%; max-width:320px;">
+        <button class="btn btn-gold btn-lg gold-glow" onclick="goToScreen('screen-mode')">فلنبدا اللعب</button>
+        <button class="btn btn-slate btn-lg" onclick="openModal('modal-rules')">شرح قوانين اللعبة</button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة اختيار الوضع -->
+    <section id="screen-mode" class="center-screen hidden">
+      <div style="width:100%; text-align:right; margin-bottom:20px;">
+        <button class="btn btn-slate btn-sm" onclick="goToScreen('screen-main')">← رجوع</button>
+      </div>
+      <h2 style="font-size:28px; margin:0 0 6px;">اختر وضع اللعب</h2>
+      <p style="color:var(--muted); font-size:13px; margin:0 0 24px;">الحكم ينشئ الغرفة فتظهر تلقائياً في هواتف باقي اللاعبين</p>
+      <div class="grid-2" style="width:100%; max-width:580px;">
+        <button class="glass" style="cursor:pointer; text-align:center; border-color:rgba(245,158,11,0.65); color:#fff; font-family:inherit;" onclick="openModal('modal-create-meta')">
+          <div style="font-size:40px; margin-bottom:8px;">👑</div>
+          <div style="font-size:20px; font-weight:900; color:var(--gold); margin-bottom:6px;">انشئ غرفة لعب</div>
+          <div style="font-size:12px; color:#cbd5e1;">أنت حكم اللعبة؛ تسمّي الغرفة وتحدد عدد اللاعبين والشخصيات</div>
+        </button>
+        <button class="glass" style="cursor:pointer; text-align:center; border-color:rgba(56,189,248,0.65); color:#fff; font-family:inherit;" onclick="openJoinScreen()">
+          <div style="font-size:40px; margin-bottom:8px;">🕵️</div>
+          <div style="font-size:20px; font-weight:900; color:var(--sky); margin-bottom:6px;">الانضمام الى غرفة</div>
+          <div style="font-size:12px; color:#cbd5e1;">شاهد الغرف المتاحة وانضم مع أصدقائك بهاتفك مباشرة</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة الانضمام إلى غرفة -->
+    <section id="screen-join" class="stack hidden">
+      <div class="row-between">
+        <button class="btn btn-slate btn-sm" onclick="leaveJoinScreen()">← رجوع</button>
+        <h2 style="margin:0; font-size:22px; color:var(--sky);">الانضمام الى غرفة</h2>
+        <button class="btn btn-slate btn-sm" onclick="renderAvailableRooms()">🔄 تحديث</button>
+      </div>
+
+      <div class="glass">
+        <label style="display:block; font-size:13px; font-weight:800; margin-bottom:8px;">اكتب اسمك الذي سيظهر للاعبين:</label>
+        <input id="join-name-input" class="input" type="text" placeholder="مثال: يوسف" maxlength="20" />
+      </div>
+
+      <!-- دخول سريع بالكود الرباعي -->
+      <div class="glass">
+        <label style="display:block; font-size:13px; font-weight:800; margin-bottom:8px;">دخول سريع بكود الغرفة (4 أرقام):</label>
+        <div class="row-gap">
+          <input id="join-code-direct" class="input" type="tel" maxlength="4" placeholder="مثال: 4829" style="flex:1; text-align:center; letter-spacing:4px; font-weight:900;" />
+          <button class="btn btn-sky btn-md" onclick="joinByDirectCode()">دخول</button>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="row-between" style="margin-bottom:12px;">
+          <strong style="font-size:16px;">الغرف المتاحة الآن</strong>
+          <span class="badge badge-emerald">● بحث تلقائي مباشر</span>
+        </div>
+        <div id="rooms-list-container" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- 4. شاشة تحديد طريقة لعب الجلسة (للحكم) -->
+    <section id="screen-setup" class="stack hidden">
+      <div class="row-between">
+        <button class="btn btn-slate btn-sm" onclick="goToScreen('screen-mode')">← رجوع</button>
+        <h2 style="margin:0; font-size:20px; color:var(--gold);">حدد طريقة لعب الجلسة</h2>
+        <span id="setup-room-tag" class="badge badge-gold"></span>
+      </div>
+
+      <div class="glass row-between">
+        <div>
+          <strong style="font-size:16px;">عدد اللاعبين في الجلسة</strong>
+          <div style="font-size:12px; color:var(--muted);">الحد الأدنى 7 لاعبين والحد الأقصى 15 لاعب</div>
+        </div>
+        <div class="row-gap" style="background:#060f1f; padding:6px 10px; border-radius:14px; border:1px solid #334155;">
+          <button class="btn btn-slate btn-sm" style="font-size:18px; width:38px; height:38px; color:var(--gold);" onclick="changeTotalPlayers(-1)">▼</button>
+          <span id="setup-total-display" style="font-size:26px; font-weight:900; width:38px; text-align:center;">7</span>
+          <button class="btn btn-slate btn-sm" style="font-size:18px; width:38px; height:38px; color:var(--gold);" onclick="changeTotalPlayers(1)">▲</button>
+        </div>
+      </div>
+
+      <div class="glass row-between" style="border-color:rgba(245,158,11,0.4);">
+        <strong style="font-size:14px;">حدد الشخصيات التي تريدها داخل الجلسة:</strong>
+        <span id="setup-roles-counter" class="badge badge-gold">0 من 7</span>
+      </div>
+
+      <div id="setup-roles-grid" class="grid-2"></div>
+
+      <button class="btn btn-gold btn-lg gold-glow" onclick="createHostRoom()">إنشاء الغرفة</button>
+    </section>
+
+    <!-- 5. شاشة صالة الانتظار -->
+    <section id="screen-lobby" class="stack hidden">
+      <div class="glass" style="text-align:center; border-color:rgba(245,158,11,0.5);">
+        <div style="font-size:12px; color:var(--muted);">اسم الغرفة</div>
+        <h2 id="lobby-room-name" style="margin:2px 0 10px; font-size:24px;"></h2>
+        <div class="row-gap" style="justify-content:center; margin-bottom:8px;">
+          <span class="badge badge-gold" style="font-size:18px; padding:7px 18px;">كود الغرفة: <b id="lobby-room-code"></b></span>
+          <span id="lobby-lock-badge" class="badge badge-sky"></span>
+        </div>
+        <div style="font-size:12px; color:#94a3b8;">الغرفة ظاهرة الآن تلقائياً في شاشة "الانضمام الى غرفة" لدى باقي اللاعبين</div>
+      </div>
+
+      <div class="glass">
+        <div class="row-between" style="margin-bottom:12px;">
+          <strong>اللاعبون المنضمون (<span id="lobby-joined-count">0</span> / <span id="lobby-max-count">7</span>)</strong>
+          <button id="btn-add-test-bot" class="btn btn-slate btn-sm hidden" onclick="hostAddTestBot()">🤖 + لاعب تجريبي</button>
+        </div>
+        <div id="lobby-players-grid" class="grid-3"></div>
+      </div>
+
+      <div id="lobby-host-actions" class="stack hidden">
+        <button id="btn-lobby-start" class="btn btn-emerald btn-lg" onclick="hostStartGame()">ابدأ اللعبة (توزيع الأدوار)</button>
+        <button class="btn btn-rose btn-md" onclick="openModal('modal-end-session')">إلغاء وإغلاق الغرفة</button>
+      </div>
+      <div id="lobby-player-notice" class="glass hidden" style="text-align:center; color:#fcd34d; font-weight:800;">
+        ⏳ بانتظار حكم الجلسة لاكتمال العدد وبدء اللعبة...
+      </div>
+    </section>
+
+    <!-- 6. شاشة عداد البداية (10 ثواني) -->
+    <section id="screen-countdown" class="center-screen hidden">
+      <div style="color:var(--gold); font-weight:800; font-size:18px;">استعدوا... يتم الآن توزيع الشخصيات عشوائياً</div>
+      <div id="countdown-num" style="font-size:96px; font-weight:900; margin:16px 0; color:#fff;">10</div>
+      <div style="color:var(--muted); font-size:13px;">حافظ على سرية شاشة هاتفك ولا تُرِ بطاقتك لأحد!</div>
+    </section>
+
+    <!-- 7. شاشة اللعب (الحكم + اللاعب) -->
+    <section id="screen-game" class="stack hidden">
+
+      <div class="glass row-between" style="padding:12px 14px;">
+        <div class="row-gap">
+          <span id="game-phase-badge" class="badge badge-indigo" style="font-size:13px;"></span>
+          <span id="game-subphase-text" style="font-size:13px; font-weight:800; color:var(--gold);"></span>
+        </div>
+        <div class="row-gap">
+          <div id="host-roles-btn-wrap" class="tooltip-wrap hidden">
+            <button id="btn-toggle-host-roles" class="btn btn-slate btn-sm" style="border-color:var(--gold); color:#fcd34d;" onclick="toggleHostRolesPanel()">📋 بيانات اللاعبين</button>
+            <div id="host-roles-tooltip" class="tooltip-bubble hidden">يمكنك إخفاء قائمة توزيع اللاعبين بالنقر هنا</div>
+          </div>
+          <button class="btn btn-slate btn-sm" onclick="openModal('modal-rules')">القوانين</button>
+        </div>
+      </div>
+
+      <div id="public-announcements-box" class="stack" style="gap:8px;"></div>
+
+      <!-- ============== لوحة الحكم ============== -->
+      <div id="host-view" class="stack hidden">
+
+        <div id="host-roles-panel" class="glass" style="border:2px solid rgba(245,158,11,0.55);">
+          <div class="row-between" style="margin-bottom:10px;">
+            <strong style="color:var(--gold); font-size:15px;">📋 توزيع شخصيات اللاعبين (دائم للحكم)</strong>
+            <button class="btn btn-slate btn-sm" onclick="toggleHostRolesPanel()">إخفاء ▲</button>
+          </div>
+          <div id="host-roles-grid" class="grid-2"></div>
+        </div>
+
+        <div id="host-goodboy-wait" class="glass hidden" style="border:2px solid var(--emerald); text-align:center;">
+          <div style="font-weight:900; color:#6ee7b7; margin-bottom:8px;">😇 بانتظار قرار الولد الصالح على هاتفه...</div>
+          <button class="btn btn-slate btn-sm" onclick="hostProcessGoodBoy(null)">تخطي قرار الولد الصالح</button>
+        </div>
+
+        <div id="host-night-panel" class="glass stack" style="border:2px solid rgba(245,158,11,0.65);">
+          <div class="row-between">
+            <div>
+              <div style="font-size:11px; color:var(--muted);">مرحلة الليل الحالية</div>
+              <h3 id="host-night-title" style="margin:2px 0; font-size:21px;"></h3>
+              <div id="host-night-desc" style="font-size:12px; color:#cbd5e1;"></div>
+            </div>
+            <div class="timer-box">
+              <div id="host-timer-num" class="timer-num">5</div>
+              <div style="font-size:11px; color:var(--muted);">ثانية</div>
+            </div>
+          </div>
+
+          <div class="row-gap">
+            <button id="btn-host-start-timer" class="btn btn-gold btn-md" style="flex:1;" onclick="hostStartNightTimer()">▶ ابدأ المؤقت</button>
+            <button class="btn btn-slate btn-md" onclick="hostNextStage()">تخطي للمرحلة التالية ⏭</button>
+          </div>
+
+          <div style="background:#060e1f; border:1px solid #26354d; border-radius:12px; padding:10px; font-size:12px;">
+            <strong style="color:var(--sky); display:block; margin-bottom:6px;">🎯 الاختيارات النشطة حالياً في هذه الليلة:</strong>
+            <div id="host-active-picks" class="grid-2" style="gap:6px;"></div>
+          </div>
+        </div>
+
+        <div id="host-day-panel" class="stack hidden">
+          <div class="narration-box">
+            <div style="font-weight:900; color:var(--gold); font-size:15px; margin-bottom:6px;">📖 ملخص رواية الحكم للنهار (اقرأه للاعبين — خالٍ من الأسماء)</div>
+            <div id="host-day-narration" style="font-size:14px; font-weight:700; color:#fff;"></div>
+          </div>
+
+          <div id="host-secret-box" class="secret-box hidden">
+            <div style="font-weight:900; color:#fda4af; font-size:13px; margin-bottom:4px;">🔒 تفاصيل خاصة بالحكم فقط (لا تُقرأ في الرواية)</div>
+            <div id="host-secret-list" style="font-size:12px; color:#fecdd3;"></div>
+          </div>
+
+          <div class="glass stack">
+            <div class="row-between">
+              <div>
+                <strong style="color:var(--gold); font-size:16px;">☀️ إدارة التصويت والنهار</strong>
+                <div id="host-runoff-indicator" style="font-size:12px; color:#cbd5e1;"></div>
+              </div>
+              <div class="row-gap">
+                <button id="btn-host-toggle-all-votes" class="btn btn-emerald btn-sm" onclick="hostToggleVoteAll()">تشغيل التصويت للجميع</button>
+                <button id="btn-host-next-night" class="btn btn-indigo btn-sm" onclick="hostNextNight()">بدء الليلة التالية 🌙</button>
+              </div>
+            </div>
+            <div id="host-vote-status-box" style="background:#060f1f; border:1px solid #334155; border-radius:14px; padding:12px;" class="stack"></div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <strong style="color:var(--sky); font-size:14px; display:block; margin-bottom:8px;">👁️ سجل أحداث الجلسة (للحكم فقط)</strong>
+          <div id="host-night-log" style="background:#050c1a; border-radius:12px; padding:10px; max-height:160px; overflow-y:auto; font-size:12px; color:#cbd5e1;"></div>
+        </div>
+
+        <div class="glass stack">
+          <strong style="font-size:16px;">إدارة اللاعبين والتصويت والكروت</strong>
+          <div id="host-players-list" class="stack" style="gap:10px;"></div>
+        </div>
+
+        <button class="btn btn-rose btn-lg" onclick="openModal('modal-end-session')">🛑 إنهاء الجلسة</button>
+      </div>
+
+      <!-- ============== لوحة اللاعب ============== -->
+      <div id="player-view" class="stack hidden">
+
+        <div id="player-night-banner" class="glass hidden" style="text-align:center; border-color:rgba(99,102,241,0.5);">
+          <div id="player-night-title" style="font-weight:900; color:#c7d2fe; font-size:16px;"></div>
+          <div id="player-night-timer" style="font-size:13px; color:var(--gold); font-weight:800; margin-top:4px;"></div>
+        </div>
+
+        <div class="role-card-frame">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span id="player-my-name" class="badge badge-gold"></span>
+            <span id="player-my-status" class="badge badge-emerald"></span>
+          </div>
+
+          <div id="player-card-portrait" class="card-portrait-lg"></div>
+          <h3 id="player-role-title" style="margin:6px 0 4px; font-size:28px; color:var(--gold);"></h3>
+          <div id="player-inherited-badges" class="row-gap" style="justify-content:center; margin-bottom:6px;"></div>
+          <p id="player-role-desc" style="font-size:13px; color:#cbd5e1; margin:0 auto; max-width:420px;"></p>
+
+          <div style="margin-top:14px;">
+            <span class="badge badge-rose" style="font-size:14px; padding:7px 16px;">
+              عدد المصوتين عليك الآن: <b id="player-votes-against" style="font-size:18px; margin-right:4px;">0</b>
+            </span>
+          </div>
+
+          <div id="player-mafia-mates" class="hidden" style="margin-top:14px; background:rgba(127,29,29,0.5); border:1px solid rgba(244,63,94,0.55); border-radius:14px; padding:12px; font-size:13px; color:#fecdd3;"></div>
+
+          <div id="player-abilities-container" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(148,163,184,0.22);"></div>
+        </div>
+
+        <div class="glass stack" style="gap:10px;">
+          <div id="player-runoff-note" class="hidden" style="font-size:13px; font-weight:800; color:#fcd34d; text-align:center;"></div>
+          <div class="row-gap">
+            <button id="btn-player-vote" class="btn btn-slate btn-lg" style="flex:1;" disabled onclick="openPlayerVoteModal()">🗳️ التصويت (مغلق حالياً من الحكم)</button>
+            <button id="btn-player-cancel-vote" class="btn btn-rose btn-md hidden" style="padding:15px 14px;" onclick="playerSendCmd('vote', {target_id: null})">❌ إلغاء التصويت</button>
+          </div>
+        </div>
+
+        <div class="glass">
+          <strong style="font-size:14px; display:block; margin-bottom:10px;">اللاعبون في الجلسة</strong>
+          <div id="player-public-roster" class="grid-2" style="gap:8px;"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 8. شاشة نهاية الجلسة -->
+    <section id="screen-gameover" class="center-screen hidden">
+      <div class="glass gold-glow" style="width:100%; max-width:500px; border:2px solid var(--gold);">
+        <div style="font-size:56px; margin-bottom:8px;">🏆</div>
+        <h2 id="winner-title" style="margin:0 0 6px; font-size:28px; color:var(--gold);"></h2>
+        <p id="winner-reason" style="font-size:14px; color:#cbd5e1; margin:0 0 16px;"></p>
+        <div id="gameover-roster" class="stack" style="gap:6px; text-align:right; background:#050c1a; padding:12px; border-radius:14px; max-height:260px; overflow-y:auto; margin-bottom:16px;"></div>
+        <button class="btn btn-gold btn-lg" onclick="resetToHome()">العودة للقائمة الرئيسية</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة إعداد اسم الغرفة والرقم السري -->
+  <div id="modal-create-meta" class="modal-overlay hidden">
+    <div class="modal-box stack">
+      <h3 style="margin:0; color:var(--gold); font-size:22px;">إعداد غرفة اللعب</h3>
+      <div>
+        <label style="display:block; font-size:12px; font-weight:800; margin-bottom:6px;">اسم الغرفة:</label>
+        <input id="input-room-name" class="input" type="text" placeholder="مثال: جلسة الشباب" maxlength="25" />
+      </div>
+      <div>
+        <label style="display:block; font-size:12px; font-weight:800; margin-bottom:6px;">الرقم السري (4 أرقام - اختياري لتركها مفتوحة):</label>
+        <input id="input-room-pin" class="input" type="tel" maxlength="4" placeholder="اتركه فارغاً إذا كانت مفتوحة" style="text-align:center; letter-spacing:4px;" />
+      </div>
+      <div class="row-gap">
+        <button class="btn btn-gold btn-md" style="flex:1;" onclick="proceedToSetup()">التالي</button>
+        <button class="btn btn-slate btn-md" onclick="closeModal('modal-create-meta')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إدخال الرقم السري للانضمام -->
+  <div id="modal-join-pin" class="modal-overlay hidden">
+    <div class="modal-box stack">
+      <h3 style="margin:0; color:var(--sky); font-size:20px;">🔒 الغرفة محمية برقم سري</h3>
+      <p id="join-pin-room-label" style="margin:0; font-size:13px; color:#cbd5e1;"></p>
+      <input id="input-join-pin" class="input" type="tel" maxlength="4" placeholder="أدخل الرقم السري (4 أرقام)" style="text-align:center; letter-spacing:5px; font-size:20px;" />
+      <div class="row-gap">
+        <button class="btn btn-sky btn-md" style="flex:1;" onclick="confirmJoinWithPin()">دخول للغرفة</button>
+        <button class="btn btn-slate btn-md" onclick="closeModal('modal-join-pin')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تصويت اللاعب -->
+  <div id="modal-vote" class="modal-overlay hidden">
+    <div class="modal-box stack">
+      <div class="row-between">
+        <h3 id="modal-vote-title" style="margin:0; color:var(--sky); font-size:19px;">اختر اللاعب للتصويت ضده</h3>
+        <button class="btn btn-slate btn-sm" onclick="closeModal('modal-vote')">✕</button>
+      </div>
+      <div id="modal-vote-list" class="stack" style="gap:8px;"></div>
+      <button id="btn-modal-cancel-vote" class="btn btn-rose btn-md hidden" onclick="playerSendCmd('vote', {target_id: null}); closeModal('modal-vote');">❌ إلغاء تصويتي</button>
+    </div>
+  </div>
+
+  <!-- نافذة قدرة الولد الصالح عند الإقصاء -->
+  <div id="modal-goodboy" class="modal-overlay hidden">
+    <div class="modal-box stack" style="border-color:var(--emerald); text-align:center;">
+      <div style="font-size:44px;">😇</div>
+      <h3 style="margin:0; color:#6ee7b7; font-size:22px;">تم إقصاؤك — قدرة الولد الصالح!</h3>
+      <p style="margin:0; font-size:13px; color:#cbd5e1;">يمكنك اختيار لاعب واحد ليخرج معك من الجلسة، أو التخطي (اختياري).</p>
+      <div id="goodboy-targets-list" class="stack" style="gap:8px; text-align:right;"></div>
+      <button class="btn btn-slate btn-md" onclick="playerSendCmd('goodboy_choice', {target_id: null}); closeModal('modal-goodboy');">تخطي (الخروج بمفردي)</button>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد إنهاء الجلسة -->
+  <div id="modal-end-session" class="modal-overlay hidden">
+    <div class="modal-box stack" style="border-color:var(--rose); text-align:center;">
+      <div style="font-size:40px;">🛑</div>
+      <h3 style="margin:0; color:#fda4af;">تأكيد إنهاء الجلسة</h3>
+      <p style="margin:0; font-size:13px; color:#cbd5e1;">سيتم إغلاق الغرفة لجميع اللاعبين والعودة للقائمة الرئيسية. هل أنت متأكد؟</p>
+      <div class="row-gap">
+        <button class="btn btn-rose btn-md" style="flex:1;" onclick="hostConfirmEndSession()">نعم، إنهاء الجلسة</button>
+        <button class="btn btn-slate btn-md" style="flex:1;" onclick="closeModal('modal-end-session')">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة شرح قوانين اللعبة -->
+  <div id="modal-rules" class="modal-overlay hidden">
+    <div class="modal-box stack" style="max-width:600px;">
+      <div class="row-between" style="border-bottom:1px solid #334155; padding-bottom:10px;">
+        <h3 style="margin:0; color:var(--gold); font-size:20px;">📜 شرح قوانين لعبة المافيا</h3>
+        <button class="btn btn-slate btn-sm" onclick="closeModal('modal-rules')">✕</button>
+      </div>
+      <div style="font-size:13px; color:#e2e8f0; line-height:1.8;">
+        <p><b style="color:var(--gold);">1. تسلسل الليل:</b></p>
+        <ul>
+          <li><b>الليلة الأولى (التعارف):</b> يستيقظ المافيا لمدة <b>5 ثواني</b> فقط للتعرف على بعضهم وتكون جميع قدراتهم مغلقة.</li>
+          <li><b>الليلة الثانية وما بعدها:</b> بالترتيب الصارم <b>المافيا (30 ث) ◀ الدكتور (30 ث) ◀ قناص الصالحين (30 ث)</b>. يمكن لكل صاحب قدرة تغيير اختياره أو إلغاءه قبل انتهاء المؤقت.</li>
+        </ul>
+        <p><b style="color:var(--gold);">2. الشخصيات وقدراتها:</b></p>
+        <ul>
+          <li><b>شيخ المافيا:</b> يختار ضحية واحدة للقتل كل ليلة.</li>
+          <li><b>مافيا التسكيت:</b> يُسكت لاعباً (ويمكنه إسكات نفسه) ليُمنع من الكلام نهاراً مع بقاء حقه في التصويت.</li>
+          <li><b>مافيا عادية:</b> عند إقصاء شيخ المافيا أو مافيا التسكيت تنتقل قدرته سرياً وعشوائياً إلى أحد المافيا العاديين الأحياء (وقد يرث المافيا العادي الأخير القدرتين معاً).</li>
+          <li><b>الدكتور:</b> يعالج شخصاً كل ليلة لينقذه من قتل شيخ المافيا (لا يعالج طلقة قناص الصالحين).</li>
+          <li><b>قناص الصالحين:</b> يملك طلقة واحدة طوال الجلسة لا تُعالج (تُستهلك فقط إذا أبقى اختياره حتى نهاية مؤقت دوره). إصابة مافيا تُبقيه حياً، وإصابة مواطن تُخرجه والمواطن معاً. إذا قتل شيخ المافيا وعالج الدكتور ثم أطلق القناص على نفس الشخص، يُحتسب القتل على القناص فقط.</li>
+          <li><b>العمدة:</b> يمكنه كشف كرته للجميع ليصبح تصويته بـ <b>3 أصوات</b> حتى نهاية الجلسة.</li>
+          <li><b>الولد الصالح:</b> عند إقصائه يمكنه (اختيارياً) اصطحاب لاعب واحد ليخرج معه.</li>
+        </ul>
+        <p><b style="color:var(--gold);">3. التصويت والتصويت الداخلي وشروط الفوز:</b></p>
+        <ul>
+          <li>يُسمح لكل لاعب بالتصويت على نفسه أو إلغاء تصويته ما دام التصويت مفتوحاً من الحكم.</li>
+          <li>لا يمكن إقصاء أي لاعب عند تعادل الأصوات؛ يُفعّل الحكم <b>التصويت الداخلي</b> بين المتعادلين فقط ويصوّت الجميع باستثناء المتعادلين. وإذا تكرر التعادل مجدداً لا يُقصى أحد وتبدأ الليلة التالية.</li>
+          <li>نظام الكروت: إنذار شفوي، كرت أصفر (كرتان أصفر = كرت أحمر وطرد)، وكرت أحمر مباشر.</li>
+          <li><b>الفوز:</b> يفوز الصالحون بإقصاء جميع المافيا، ويفوز المافيا إذا تساوى عددهم مع عدد الصالحين الأحياء.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. محرك اتصال فوري مدمج (Zero-Dependency MQTT 3.1.1 over Secure WebSocket)
+    //    يربط جميع الهواتف (أندرويد APK + آيفون) في نفس الغرف فوراً بدون لابتوب!
+    // =========================================================================
+    const BROKER_URLS = [
+      'wss://broker.emqx.io:8084/mqtt',
+      'wss://broker.hivemq.com:8884/mqtt'
+    ];
+    const NS = 'yousef_mafia_ar_2026_v3';
+
+    class MiniMQTT {
+      constructor() {
+        this.ws = null;
+        this.connected = false;
+        this.brokerIdx = 0;
+        this.packetId = 1;
+        this.subs = new Set();
+        this.buf = new Uint8Array(0);
+        this.pingTimer = null;
+        this.reconnectTimer = null;
+        this.enc = new TextEncoder();
+        this.dec = new TextDecoder();
+        this.clientId = 'mf_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        this.onMessage = () => {};
+        this.onStatus = () => {};
+      }
+
+      connect(resetIdx = false) {
+        if (resetIdx) this.brokerIdx = 0;
+        this.cleanupWs();
+        const url = BROKER_URLS[this.brokerIdx % BROKER_URLS.length];
+        this.onStatus('connecting', url);
+        try {
+          this.ws = new WebSocket(url, 'mqtt');
+          this.ws.binaryType = 'arraybuffer';
+        } catch (e) {
+          this.scheduleReconnect();
+          return;
+        }
+
+        const connectTimeout = setTimeout(() => {
+          if (!this.connected && this.ws) {
+            try { this.ws.close(); } catch (_) {}
+          }
+        }, 7000);
+
+        this.ws.onopen = () => {
+          this.buf = new Uint8Array(0);
+          this.sendPacket(this.buildConnect());
+        };
+
+        this.ws.onmessage = (ev) => {
+          const chunk = new Uint8Array(ev.data);
+          const merged = new Uint8Array(this.buf.length + chunk.length);
+          merged.set(this.buf, 0);
+          merged.set(chunk, this.buf.length);
+          this.buf = merged;
+          this.parseLoop(connectTimeout);
+        };
+
+        this.ws.onerror = () => {};
+        this.ws.onclose = () => {
+          clearTimeout(connectTimeout);
+          this.connected = false;
+          if (this.pingTimer) { clearInterval(this.pingTimer); this.pingTimer = null; }
+          this.onStatus('disconnected');
+          this.scheduleReconnect();
+        };
+      }
+
+      cleanupWs() {
+        if (this.reconnectTimer) { clearTimeout(this.reconnectTimer); this.reconnectTimer = null; }
+        if (this.pingTimer) { clearInterval(this.pingTimer); this.pingTimer = null; }
+        if (this.ws) {
+          this.ws.onopen = this.ws.onmessage = this.ws.onerror = this.ws.onclose = null;
+          try { this.ws.close(); } catch (_) {}
+          this.ws = null;
+        }
+        this.connected = false;
+      }
+
+      scheduleReconnect() {
+        if (this.reconnectTimer) return;
+        this.brokerIdx++;
+        this.reconnectTimer = setTimeout(() => {
+          this.reconnectTimer = null;
+          this.connect(false);
+        }, 2200);
+      }
+
+      encodeLen(len) {
+        const out = [];
+        do {
+          let b = len % 128;
+          len = Math.floor(len / 128);
+          if (len > 0) b |= 0x80;
+          out.push(b);
+        } while (len > 0);
+        return out;
+      }
+
+      encodeStr(str) {
+        const bytes = this.enc.encode(str);
+        const out = new Uint8Array(2 + bytes.length);
+        out[0] = (bytes.length >> 8) & 0xff;
+        out[1] = bytes.length & 0xff;
+        out.set(bytes, 2);
+        return out;
+      }
+
+      buildConnect() {
+        const proto = this.encodeStr('MQTT');
+        const cid = this.encodeStr(this.clientId);
+        // protocol level 4, clean session 0x02, keepalive 30s
+        const varHdr = new Uint8Array([...proto, 0x04, 0x02, 0x00, 0x1e]);
+        const rem = this.encodeLen(varHdr.length + cid.length);
+        const pkt = new Uint8Array(1 + rem.length + varHdr.length + cid.length);
+        let o = 0;
+        pkt[o++] = 0x10;
+        rem.forEach(b => pkt[o++] = b);
+        pkt.set(varHdr, o); o += varHdr.length;
+        pkt.set(cid, o);
+        return pkt;
+      }
+
+      subscribe(topic) {
+        this.subs.add(topic);
+        if (!this.connected) return;
+        this._sendSub(topic);
+      }
+
+      unsubscribe(topic) {
+        this.subs.delete(topic);
+        if (!this.connected) return;
+        const pid = (this.packetId = (this.packetId % 65534) + 1);
+        const tBytes = this.encodeStr(topic);
+        const rem = this.encodeLen(2 + tBytes.length);
+        const pkt = new Uint8Array(1 + rem.length + 2 + tBytes.length);
+        let o = 0;
+        pkt[o++] = 0xA2;
+        rem.forEach(b => pkt[o++] = b);
+        pkt[o++] = (pid >> 8) & 0xff;
+        pkt[o++] = pid & 0xff;
+        pkt.set(tBytes, o);
+        this.sendPacket(pkt);
+      }
+
+      _sendSub(topic) {
+        const pid = (this.packetId = (this.packetId % 65534) + 1);
+        const tBytes = this.encodeStr(topic);
+        const rem = this.encodeLen(2 + tBytes.length + 1);
+        const pkt = new Uint8Array(1 + rem.length + 2 + tBytes.length + 1);
+        let o = 0;
+        pkt[o++] = 0x82;
+        rem.forEach(b => pkt[o++] = b);
+        pkt[o++] = (pid >> 8) & 0xff;
+        pkt[o++] = pid & 0xff;
+        pkt.set(tBytes, o); o += tBytes.length;
+        pkt[o] = 0x00;
+        this.sendPacket(pkt);
+      }
+
+      publish(topic, obj, retain = false) {
+        if (!this.connected) return false;
+        const tBytes = this.encodeStr(topic);
+        const pBytes = this.enc.encode(typeof obj === 'string' ? obj : JSON.stringify(obj));
+        const rem = this.encodeLen(tBytes.length + pBytes.length);
+        const pkt = new Uint8Array(1 + rem.length + tBytes.length + pBytes.length);
+        let o = 0;
+        pkt[o++] = retain ? 0x31 : 0x30;
+        rem.forEach(b => pkt[o++] = b);
+        pkt.set(tBytes, o); o += tBytes.length;
+        pkt.set(pBytes, o);
+        this.sendPacket(pkt);
+        return true;
+      }
+
+      sendPacket(uint8) {
+        if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+          this.ws.send(uint8.buffer);
+        }
+      }
+
+      parseLoop(connectTimeout) {
+        while (this.buf.length >= 2) {
+          const hdr = this.buf[0];
+          const ptype = hdr >> 4;
+          let mult = 1, remLen = 0, idx = 1, completeLen = false;
+          while (idx < this.buf.length) {
+            const b = this.buf[idx++];
+            remLen += (b & 0x7f) * mult;
+            if ((b & 0x80) === 0) { completeLen = true; break; }
+            mult *= 128;
+            if (idx > 5) { this.buf = new Uint8Array(0); return; }
+          }
+          if (!completeLen || this.buf.length < idx + remLen) break;
+
+          const body = this.buf.slice(idx, idx + remLen);
+          this.buf = this.buf.slice(idx + remLen);
+
+          if (ptype === 2) {
+            // CONNACK
+            clearTimeout(connectTimeout);
+            if (body.length >= 2 && body[1] === 0) {
+              this.connected = true;
+              this.onStatus('connected');
+              this.subs.forEach(t => this._sendSub(t));
+              this.pingTimer = setInterval(() => {
+                if (this.connected) this.sendPacket(new Uint8Array([0xC0, 0x00]));
+              }, 18000);
+            } else {
+              try { this.ws.close(); } catch (_) {}
+            }
+          } else if (ptype === 3) {
+            // PUBLISH
+            const qos = (hdr >> 1) & 0x03;
+            const tLen = (body[0] << 8) | body[1];
+            const topic = this.dec.decode(body.slice(2, 2 + tLen));
+            let pStart = 2 + tLen + (qos > 0 ? 2 : 0);
+            const payloadStr = this.dec.decode(body.slice(pStart));
+            try {
+              this.onMessage(topic, JSON.parse(payloadStr));
+            } catch (_) {}
+          }
+        }
+      }
+    }
+
+    const mqtt = new MiniMQTT();
+    mqtt.onStatus = (st) => {
+      const el = document.getElementById('net-status-text');
+      if (st === 'connected') {
+        el.textContent = '🟢 متصل بسيرفر الغرف (جاهز للعب)';
+        el.style.color = '#6ee7b7';
+        if (CLIENT_MODE === 'player' && PLAYER_SESSION.code) {
+          playerSendCmd('sync', {});
+        }
+      } else if (st === 'connecting') {
+        el.textContent = '🟡 جاري الاتصال بسيرفر الغرف...';
+        el.style.color = '#fcd34d';
+      } else {
+        el.textContent = '🔴 انقطع الاتصال — جاري إعادة المحاولة...';
+        el.style.color = '#fda4af';
+      }
+    };
+
+    function reconnectBroker(manual = false) {
+      if (manual) showToast('جاري إعادة الاتصال...');
+      mqtt.connect(manual);
+    }
+
+    // =========================================================================
+    // 2. بيانات الشخصيات الثمانية + بورتريهات SVG (بما فيها شيخ المافيا)
+    // =========================================================================
+    const ROLES_META = {
+      mayor: { id: 'mayor', name: 'العمدة', team: 'town', max: 1, desc: 'يمكنه كشف كرته للجميع ليصبح تصويته بـ 3 أصوات حتى نهاية الجلسة.' },
+      doctor: { id: 'doctor', name: 'الدكتور', team: 'town', max: 1, desc: 'يستيقظ ليلاً لمعالجة شخص واحد وإنقاذه من قتل شيخ المافيا (لا يعالج طلقة القناص).' },
+      sniper: { id: 'sniper', name: 'قناص الصالحين', team: 'town', max: 1, desc: 'يملك طلقة واحدة طوال الجلسة لا تُعالج؛ إصابة مافيا تنجح وتبقيه حياً، وإصابة مواطن تخرجهما معاً.' },
+      goodboy: { id: 'goodboy', name: 'الولد الصالح', team: 'town', max: 1, desc: 'إذا تم إقصاؤه يمكنه (اختيارياً) اصطحاب لاعب واحد ليخرج معه من الجلسة.' },
+      mafia_sheikh: { id: 'mafia_sheikh', name: 'شيخ المافيا', team: 'mafia', max: 1, desc: 'زعيم العصابة؛ يختار ضحية واحدة لقتلها كل ليلة بدءاً من الليلة الثانية.' },
+      mafia_silencer: { id: 'mafia_silencer', name: 'مافيا التسكيت', team: 'mafia', max: 1, desc: 'يختار لاعباً (ويمكنه اختيار نفسه) لإسكاته نهاراً مع بقاء حقه في التصويت.' },
+      mafia_normal: { id: 'mafia_normal', name: 'مافيا عادية', team: 'mafia', max: 15, desc: 'عضو في عصابة المافيا، ويرث قدرات شيخ المافيا أو مافيا التسكيت عند إقصائهما.' },
+      citizen: { id: 'citizen', name: 'مواطن عادي', team: 'town', max: 15, desc: 'يساعد الصالحين بالتحليل والتصويت لكشف أعضاء المافيا.' }
+    };
+
+    const ROLES_ORDER = ['mayor', 'doctor', 'sniper', 'goodboy', 'mafia_sheikh', 'mafia_silencer', 'mafia_normal', 'citizen'];
+
+    const STAGE_INFO = {
+      mafia_intro: { title: 'المافيا يستيقظون (تعارف)', desc: 'الليلة الأولى للتعارف بين أعضاء المافيا فقط (5 ثواني) — القدرات مغلقة.', duration: 5 },
+      mafia_action: { title: 'المافيا يستيقظون', desc: 'قدرات شيخ المافيا ومافيا التسكيت (أو الورثة) متاحة طوال الـ 30 ثانية.', duration: 30 },
+      doctor_action: { title: 'الدكتور يختار يعالج شخص', desc: 'قدرة الدكتور متاحة لمعالجة شخص واحد طوال الـ 30 ثانية.', duration: 30 },
+      sniper_action: { title: 'قناص الصالحين يستيقظ', desc: 'قدرة قناص الصالحين متاحة لإطلاق رصاصته الوحيدة طوال الـ 30 ثانية.', duration: 30 }
+    };
+
+    const ROLE_SVGS = {
+      mayor: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#0f2342"/><circle cx="40" cy="30" r="14" fill="#fde68a"/><path d="M18 72 Q40 50 62 72" fill="#1e3a8a"/><polygon points="40,52 34,68 46,68" fill="#f59e0b"/><circle cx="46" cy="29" r="5" fill="none" stroke="#f59e0b" stroke-width="2"/><line x1="51" y1="32" x2="54" y2="44" stroke="#f59e0b" stroke-width="1.5"/><path d="M24 22 L56 22 L51 11 L29 11 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/><polygon points="24,54 27,59 22,57 28,57 23,59" fill="#fbbf24"/></svg>`,
+      doctor: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#0a2926"/><circle cx="40" cy="30" r="13" fill="#fed7aa"/><path d="M16 74 Q40 48 64 74" fill="#f8fafc"/><path d="M32 52 Q40 66 48 52" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="40" cy="64" r="4" fill="#0d9488"/><rect x="36" y="10" width="8" height="12" rx="1" fill="#ef4444"/><rect x="33" y="13" width="14" height="6" rx="1" fill="#ef4444"/></svg>`,
+      sniper: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#0c1d36"/><circle cx="40" cy="40" r="26" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="40" cy="40" r="13" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="40" y1="8" x2="40" y2="72" stroke="#38bdf8" stroke-width="2"/><line x1="8" y1="40" x2="72" y2="40" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#f43f5e"/></svg>`,
+      goodboy: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#0c2638"/><ellipse cx="40" cy="14" rx="16" ry="4" fill="none" stroke="#fde047" stroke-width="2.8"/><circle cx="40" cy="34" r="14" fill="#fde68a"/><circle cx="35" cy="32" r="2" fill="#0f172a"/><circle cx="45" cy="32" r="2" fill="#0f172a"/><path d="M34 40 Q40 45 46 40" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 74 Q40 52 62 74" fill="#10b981"/></svg>`,
+      mafia_sheikh: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#1d0912"/><path d="M14 76 Q40 48 66 76" fill="#090d16" stroke="#f59e0b" stroke-width="1.8"/><polygon points="40,52 34,74 46,74" fill="#dc2626"/><circle cx="52" cy="60" r="4.5" fill="#e11d48"/><circle cx="40" cy="34" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/><rect x="30" y="30" width="8" height="4" rx="1" fill="#f59e0b"/><rect x="42" y="30" width="8" height="4" rx="1" fill="#f59e0b"/><ellipse cx="40" cy="24" rx="26" ry="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/><path d="M25 24 L29 11 L51 11 L55 24 Z" fill="#090d16" stroke="#f59e0b" stroke-width="1.6"/><polygon points="34,11 37,6 40,10 43,6 46,11" fill="#fbbf24"/><line x1="65" y1="44" x2="65" y2="76" stroke="#94a3b8" stroke-width="2.5"/><circle cx="65" cy="42" r="3.5" fill="#f59e0b"/></svg>`,
+      mafia_silencer: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#1c1124"/><circle cx="40" cy="32" r="14" fill="#334155"/><path d="M18 74 Q40 52 62 74" fill="#1e1b4b"/><rect x="38" y="34" width="5" height="24" rx="2.5" fill="#fcd34d" stroke="#0f172a" stroke-width="1.2"/><path d="M32 38 Q40 36 48 38" stroke="#f43f5e" stroke-width="2.2" fill="none"/><path d="M25 20 L55 20 L50 11 L30 11 Z" fill="#090d16" stroke="#a855f7" stroke-width="1.5"/></svg>`,
+      mafia_normal: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#17121c"/><ellipse cx="40" cy="27" rx="24" ry="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><path d="M26 27 L30 13 L50 13 L54 27 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><circle cx="40" cy="40" r="12" fill="#0f172a"/><rect x="31" y="36" width="8" height="4" fill="#e11d48"/><rect x="41" y="36" width="8" height="4" fill="#e11d48"/><path d="M18 74 Q40 54 62 74" fill="#1e293b"/></svg>`,
+      citizen: `<svg viewBox="0 0 80 80" width="100%" height="100%"><rect width="80" height="80" fill="#12233b"/><circle cx="40" cy="31" r="14" fill="#fed7aa"/><circle cx="35" cy="29" r="2" fill="#0f172a"/><circle cx="45" cy="29" r="2" fill="#0f172a"/><path d="M35 37 Q40 41 45 37" stroke="#0f172a" stroke-width="2" fill="none"/><path d="M18 74 Q40 52 62 74" fill="#3b82f6"/></svg>`
+    };
+
+    // =========================================================================
+    // 3. الحالة العامة + إدارة الواجهة
+    // =========================================================================
+    let CLIENT_MODE = null; // 'host' | 'player' | null
+    let DRAFT = {
+      roomName: '',
+      pin: '',
+      totalPlayers: 7,
+      roles: { mayor: 1, doctor: 1, sniper: 1, goodboy: 1, mafia_sheikh: 1, mafia_silencer: 1, mafia_normal: 0, citizen: 1 }
+    };
+    let HOST_ROOM = null;
+    let HOST_HEARTBEAT = null;
+    let HOST_TICK = null;
+    let HOST_ROLES_VISIBLE = true;
+    let TOOLTIP_SHOWN = false;
+
+    let DISCOVERED_ROOMS = {}; // code -> {..., seenAt}
+    let JOIN_PRUNE_TIMER = null;
+    let PENDING_JOIN_ROOM = null;
+
+    let PLAYER_SESSION = { code: '', token: '', myId: '', publicState: null, privateState: null };
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function goToScreen(id) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 4. منطق إعداد الغرفة (الحكم)
+    // =========================================================================
+    function proceedToSetup() {
+      const name = document.getElementById('input-room-name').value.trim();
+      const pin = document.getElementById('input-room-pin').value.trim();
+      if (!name) return showToast('يرجى كتابة اسم الغرفة أولاً.');
+      if (pin && !/^\d{4}$/.test(pin)) return showToast('الرقم السري يجب أن يتكون من 4 أرقام فقط أو يُترك فارغاً.');
+      DRAFT.roomName = name;
+      DRAFT.pin = pin;
+      closeModal('modal-create-meta');
+      document.getElementById('setup-room-tag').textContent = name + (pin ? ' 🔒' : ' 🔓');
+      renderSetupScreen();
+      goToScreen('screen-setup');
+    }
+
+    function totalSelectedRoles() {
+      return Object.values(DRAFT.roles).reduce((a, b) => a + b, 0);
+    }
+    function changeTotalPlayers(delta) {
+      const nxt = DRAFT.totalPlayers + delta;
+      if (nxt < 7 || nxt > 15) return;
+      DRAFT.totalPlayers = nxt;
+      renderSetupScreen();
+    }
+    function changeRoleCount(roleId, delta) {
+      const meta = ROLES_META[roleId];
+      const cur = DRAFT.roles[roleId] || 0;
+      const nxt = cur + delta;
+      if (nxt < 0 || nxt > meta.max) return;
+      if (delta > 0 && totalSelectedRoles() >= DRAFT.totalPlayers) {
+        return showToast('وصلت للحد الأقصى لعدد اللاعبين المختار!');
+      }
+      DRAFT.roles[roleId] = nxt;
+      renderSetupScreen();
+    }
+
+    function renderSetupScreen() {
+      document.getElementById('setup-total-display').textContent = DRAFT.totalPlayers;
+      const sum = totalSelectedRoles();
+      const counter = document.getElementById('setup-roles-counter');
+      counter.textContent = `${sum} من ${DRAFT.totalPlayers}`;
+      counter.className = sum === DRAFT.totalPlayers ? 'badge badge-emerald' : 'badge badge-gold';
+
+      document.getElementById('setup-roles-grid').innerHTML = ROLES_ORDER.map(rid => {
+        const r = ROLES_META[rid];
+        const cnt = DRAFT.roles[rid] || 0;
+        const border = r.team === 'mafia' ? 'rgba(244,63,94,0.38)' : 'rgba(56,189,248,0.38)';
+        return `
+          <div class="glass row-between" style="padding:10px 12px; border-color:${border};">
+            <div class="row-gap">
+              <div class="portrait-box">${ROLE_SVGS[rid]}</div>
+              <div>
+                <div style="font-weight:900; font-size:14px;">${r.name}</div>
+                <div style="font-size:11px; color:var(--muted);">الحد الأقصى: ${r.max === 1 ? '1' : 'مفتوح'}</div>
+              </div>
+            </div>
+            <div class="row-gap" style="background:#060e1f; padding:4px 6px; border-radius:10px; border:1px solid #334155;">
+              <button class="btn btn-slate btn-sm" style="width:28px; height:28px; color:var(--gold);" onclick="changeRoleCount('${rid}', -1)">-</button>
+              <span style="font-weight:900; width:20px; text-align:center;">${cnt}</span>
+              <button class="btn btn-slate btn-sm" style="width:28px; height:28px; color:var(--gold);" onclick="changeRoleCount('${rid}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. محرك اللعبة الرسمي على جهاز الحكم (Authoritative Host Engine)
+    // =========================================================================
+    function createHostRoom() {
+      if (!mqtt.connected) {
+        return showToast('يرجى الانتظار ثوانٍ حتى يظهر 🟢 متصل بسيرفر الغرف بالأعلى.');
+      }
+      if (totalSelectedRoles() !== DRAFT.totalPlayers) {
+        return showToast(`مجموع الشخصيات (${totalSelectedRoles()}) يجب أن يساوي عدد اللاعبين (${DRAFT.totalPlayers}).`);
+      }
+
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      CLIENT_MODE = 'host';
+      TOOLTIP_SHOWN = false;
+      HOST_ROLES_VISIBLE = true;
+
+      HOST_ROOM = {
+        code,
+        room_name: DRAFT.roomName,
+        pin: DRAFT.pin,
+        total_players: DRAFT.totalPlayers,
+        selected_roles: { ...DRAFT.roles },
+        status: 'waiting', // waiting, countdown, playing, gameover
+        phase: 'night',
+        night_number: 1,
+        night_stages: [],
+        night_stage_index: 0,
+        timer_running: false,
+        timer_end_ts: 0,
+        timer_remaining: 5,
+        countdown_end_ts: 0,
+        voting_open_all: false,
+        votes: {},
+        runoff_active: false,
+        runoff_candidates: [],
+        runoff_tied_again: false,
+        players: [],
+        night_actions: { kill_target: null, silence_target: null, heal_target: null, sniper_target: null },
+        night_log: [],
+        day_narration: [],
+        host_secret_details: [],
+        announcements: [],
+        sniper_used: false,
+        pending_goodboy_id: null,
+        winner: null
+      };
+
+      mqtt.subscribe(`${NS}/room/${code}/cmd`);
+
+      // بث الغرفة تلقائياً كل ثانيتين لتظهر فوراً في هواتف باقي اللاعبين
+      if (HOST_HEARTBEAT) clearInterval(HOST_HEARTBEAT);
+      const announceLobby = () => {
+        if (!HOST_ROOM || HOST_ROOM.status !== 'waiting') return;
+        mqtt.publish(`${NS}/lobby/${HOST_ROOM.code}`, {
+          code: HOST_ROOM.code,
+          room_name: HOST_ROOM.room_name,
+          has_pin: Boolean(HOST_ROOM.pin),
+          current_players: HOST_ROOM.players.length,
+          total_players: HOST_ROOM.total_players,
+          status: 'waiting',
+          ts: Date.now()
+        });
+      };
+      announceLobby();
+      HOST_HEARTBEAT = setInterval(announceLobby, 1800);
+
+      if (HOST_TICK) clearInterval(HOST_TICK);
+      HOST_TICK = setInterval(hostTickLoop, 450);
+
+      hostBroadcastAndRender(true);
+    }
+
+    function hostPlayerHasKill(p) {
+      return p.alive && (p.role_id === 'mafia_sheikh' || p.inherited_abilities.includes('kill'));
+    }
+    function hostPlayerHasSilence(p) {
+      return p.alive && (p.role_id === 'mafia_silencer' || p.inherited_abilities.includes('silence'));
+    }
+    function hostGetPlayer(pid) {
+      return HOST_ROOM ? HOST_ROOM.players.find(p => p.id === pid) : null;
+    }
+    function hostAddLog(text) {
+      HOST_ROOM.night_log.unshift(`• [الليلة ${HOST_ROOM.night_number}] ${text}`);
+      if (HOST_ROOM.night_log.length > 80) HOST_ROOM.night_log.length = 80;
+    }
+    function hostAddAnnouncement(text) {
+      HOST_ROOM.announcements.unshift({ id: uid('a'), text, ts: Date.now() });
+      if (HOST_ROOM.announcements.length > 16) HOST_ROOM.announcements.length = 16;
+    }
+
+    function hostAddTestBot() {
+      if (!HOST_ROOM || HOST_ROOM.status !== 'waiting') return;
+      if (HOST_ROOM.players.length >= HOST_ROOM.total_players) return;
+      const sample = ['أحمد', 'محمد', 'عمر', 'سالم', 'خالد', 'طارق', 'زياد', 'مصطفى', 'علي', 'كريم', 'ياسين', 'حمزة', 'بدر', 'أنس', 'فارس'];
+      const used = HOST_ROOM.players.map(p => p.name);
+      const nm = sample.find(n => !used.includes(n)) || `لاعب ${HOST_ROOM.players.length + 1}`;
+      HOST_ROOM.players.push({
+        id: uid('bot'),
+        token: uid('bt'),
+        name: nm + ' (تجريبي)',
+        is_bot: true,
+        role_id: null,
+        alive: true,
+        can_vote: false,
+        silenced: false,
+        mayor_revealed: false,
+        yellow_cards: 0,
+        red_card: false,
+        verbal_warning: false,
+        inherited_abilities: []
+      });
+      hostBroadcastAndRender(true);
+    }
+
+    function hostTransferMafiaAbilities(elim) {
+      const toPass = [];
+      if (elim.role_id === 'mafia_sheikh' || elim.inherited_abilities.includes('kill')) toPass.push('kill');
+      if (elim.role_id === 'mafia_silencer' || elim.inherited_abilities.includes('silence')) toPass.push('silence');
+
+      for (const ab of toPass) {
+        const normals = HOST_ROOM.players.filter(p => p.alive && p.role_id === 'mafia_normal');
+        if (!normals.length) continue;
+        const noAb = normals.filter(p => p.inherited_abilities.length === 0);
+        let candidates = noAb.length ? noAb : normals.filter(p => !p.inherited_abilities.includes(ab));
+        if (!candidates.length) continue;
+        const heir = candidates[Math.floor(Math.random() * candidates.length)];
+        heir.inherited_abilities.push(ab);
+        const abName = ab === 'kill' ? 'القتل (شيخ المافيا)' : 'التسكيت (مافيا التسكيت)';
+        hostAddLog(`انتقلت قدرة ${abName} سرياً إلى المافيا العادي (${heir.name}).`);
+        HOST_ROOM.host_secret_details.push(`🔄 انتقلت قدرة ${abName} إلى اللاعب (${heir.name}).`);
+      }
+    }
+
+    function hostCheckWin() {
+      if (!HOST_ROOM || HOST_ROOM.status !== 'playing') return;
+      if (HOST_ROOM.pending_goodboy_id) return;
+      const alive = HOST_ROOM.players.filter(p => p.alive);
+      const mafia = alive.filter(p => ROLES_META[p.role_id].team === 'mafia');
+      const town = alive.filter(p => ROLES_META[p.role_id].team === 'town');
+      if (mafia.length === 0) {
+        HOST_ROOM.status = 'gameover';
+        HOST_ROOM.phase = 'gameover';
+        HOST_ROOM.timer_running = false;
+        HOST_ROOM.winner = { team: 'town', title: 'فوز الصالحين! 🎉', reason: 'تم إقصاء جميع أعضاء المافيا وتطهير المدينة بنجاح.' };
+      } else if (mafia.length >= town.length) {
+        HOST_ROOM.status = 'gameover';
+        HOST_ROOM.phase = 'gameover';
+        HOST_ROOM.timer_running = false;
+        HOST_ROOM.winner = { team: 'mafia', title: 'فوز المافيا! 🕶️', reason: 'تساوى عدد المافيا مع عدد الصالحين الأحياء وسيطرت العصابة على المدينة.' };
+      }
+    }
+
+    function hostEliminatePlayer(pid, reason, allowGoodBoy = true) {
+      const p = hostGetPlayer(pid);
+      if (!p || !p.alive) return;
+      p.alive = false;
+      p.can_vote = false;
+      delete HOST_ROOM.votes[pid];
+      const elimRoleName = (p.role_id && ROLES_META[p.role_id]) ? ROLES_META[p.role_id].name : '';
+      hostAddAnnouncement(`⚰️ تم إقصاء اللاعب (${p.name}) — كرته: 【${elimRoleName}】 — ${reason}.`);
+      HOST_ROOM.host_secret_details.push(`⚰️ تم إقصاء (${p.name}) [${ROLES_META[p.role_id].name}] — ${reason}.`);
+      hostTransferMafiaAbilities(p);
+
+      if (allowGoodBoy && p.role_id === 'goodboy') {
+        const otherAlive = HOST_ROOM.players.filter(x => x.alive);
+        if (otherAlive.length && !p.is_bot) {
+          HOST_ROOM.pending_goodboy_id = p.id;
+          hostAddLog(`بانتظار قرار الولد الصالح (${p.name}) لاختيار شخص يخرج معه أو التخطي.`);
+          return;
+        }
+      }
+      hostCheckWin();
+    }
+
+    function hostSetupNight() {
+      HOST_ROOM.phase = 'night';
+      HOST_ROOM.voting_open_all = false;
+      HOST_ROOM.votes = {};
+      HOST_ROOM.runoff_active = false;
+      HOST_ROOM.runoff_candidates = [];
+      HOST_ROOM.runoff_tied_again = false;
+      HOST_ROOM.players.forEach(p => { p.can_vote = false; });
+
+      HOST_ROOM.night_actions = { kill_target: null, silence_target: null, heal_target: null, sniper_target: null };
+      HOST_ROOM.day_narration = [];
+      HOST_ROOM.host_secret_details = [];
+
+      if (HOST_ROOM.night_number === 1) {
+        HOST_ROOM.night_stages = ['mafia_intro'];
+      } else {
+        const stages = ['mafia_action'];
+        const hasDoctor = HOST_ROOM.players.some(p => p.alive && p.role_id === 'doctor');
+        const hasSniper = !HOST_ROOM.sniper_used && HOST_ROOM.players.some(p => p.alive && p.role_id === 'sniper');
+        if (hasDoctor) stages.push('doctor_action');
+        if (hasSniper) stages.push('sniper_action');
+        HOST_ROOM.night_stages = stages;
+      }
+      HOST_ROOM.night_stage_index = 0;
+      HOST_ROOM.timer_running = false;
+      HOST_ROOM.timer_end_ts = 0;
+      const cur = HOST_ROOM.night_stages[0];
+      HOST_ROOM.timer_remaining = STAGE_INFO[cur].duration;
+    }
+
+    function hostCurrentStage() {
+      if (!HOST_ROOM || HOST_ROOM.phase !== 'night') return null;
+      return HOST_ROOM.night_stages[HOST_ROOM.night_stage_index] || null;
+    }
+
+    function hostResolveNightToDay() {
+      HOST_ROOM.players.forEach(p => { p.silenced = false; p.can_vote = false; });
+      HOST_ROOM.voting_open_all = false;
+      HOST_ROOM.votes = {};
+      HOST_ROOM.runoff_active = false;
+      HOST_ROOM.runoff_candidates = [];
+      HOST_ROOM.runoff_tied_again = false;
+      HOST_ROOM.day_narration = [];
+      HOST_ROOM.host_secret_details = [];
+
+      if (HOST_ROOM.night_number === 1) {
+        HOST_ROOM.day_narration.push('انتهت ليلة تعارف المافيا بسلام، وبدأ النهار الأول!');
+        hostAddLog('انتهت الليلة الأولى (التعارف) بسلام.');
+      } else {
+        const { kill_target: k, silence_target: sil, heal_target: h, sniper_target: s } = HOST_ROOM.night_actions;
+
+        if (sil) {
+          const sp = hostGetPlayer(sil);
+          if (sp && sp.alive) {
+            sp.silenced = true;
+            hostAddLog(`مافيا التسكيت أسكتت (${sp.name}).`);
+            hostAddAnnouncement(`🤫 تم إسكات اللاعب (${sp.name}) لهذا النهار! يُمنع من الكلام ويحق له التصويت.`);
+            HOST_ROOM.host_secret_details.push(`🤫 اللاعب المسكت لهذا النهار: (${sp.name}).`);
+          }
+        }
+
+        const elimList = [];
+        if (k && s && k === s) {
+          const victim = hostGetPlayer(k);
+          const sniperP = HOST_ROOM.players.find(p => p.alive && p.role_id === 'sniper');
+          if (h === k) {
+            if (victim && ROLES_META[victim.role_id].team === 'town') {
+              HOST_ROOM.day_narration.push('المافيا قتل، والدكتور عالج، وقناص الصالحين أطلق وأخطأ؛ فخرج القناص والمواطن معاً!');
+              hostAddLog(`المافيا استهدف (${victim.name}) والدكتور عالجه، ثم القناص أطلق عليه وأخطأ (مواطن) فخرج القناص والمواطن.`);
+              elimList.push([victim.id, 'أصابه قناص الصالحين بالخطأ']);
+              if (sniperP) elimList.push([sniperP.id, 'أخطأ وأصاب مواطناً صالحاً']);
+            } else {
+              HOST_ROOM.day_narration.push('المافيا قتل، والدكتور عالج، وقناص الصالحين أطلق وأصاب هدفاً من المافيا بنجاح!');
+              if (victim) {
+                hostAddLog(`المافيا استهدف (${victim.name}) والدكتور عالجه، ثم القناص أطلق عليه وأصاب مافيا بنجاح وبقي القناص.`);
+                elimList.push([victim.id, 'أصابه قناص الصالحين بنجاح']);
+              }
+            }
+          } else {
+            HOST_ROOM.day_narration.push('المافيا وقناص الصالحين استهدفا نفس الشخص هذه الليلة؛ فتم إقصاؤه وبقي القناص في اللعبة بدون طلقة!');
+            if (victim) {
+              hostAddLog(`شيخ المافيا وقناص الصالحين قتلا نفس الشخص (${victim.name}) فتم إقصاؤه وبقي القناص بدون طلقة.`);
+              elimList.push([victim.id, 'قتله المافيا وقناص الصالحين معاً']);
+            }
+          }
+        } else {
+          if (k) {
+            const victim = hostGetPlayer(k);
+            if (h === k) {
+              HOST_ROOM.day_narration.push('المافيا قتل، والدكتور عالج وفشلت عملية القتل!');
+              if (victim) {
+                hostAddLog(`شيخ المافيا استهدف (${victim.name}) لكن الدكتور عالجه وأنقذه.`);
+                HOST_ROOM.host_secret_details.push(`🩺 أنقذ الدكتور اللاعب (${victim.name}) من قتل المافيا.`);
+              }
+            } else {
+              HOST_ROOM.day_narration.push('المافيا نفّذ عملية قتل ناجحة هذه الليلة!');
+              if (victim) {
+                hostAddLog(`شيخ المافيا نجح في قتل (${victim.name}).`);
+                elimList.push([victim.id, 'قُتل على يد شيخ المافيا']);
+              }
+            }
+          }
+          if (s) {
+            const victim = hostGetPlayer(s);
+            const sniperP = HOST_ROOM.players.find(p => p.alive && p.role_id === 'sniper');
+            const healNote = h === s ? ' (وحاول الدكتور العلاج لكن طلقة القناص لا تُعالج)' : '';
+            if (victim && ROLES_META[victim.role_id].team === 'mafia') {
+              HOST_ROOM.day_narration.push(`قناص الصالحين أطلق وأصاب هدفاً من المافيا بنجاح${healNote}!`);
+              hostAddLog(`قناص الصالحين أصاب مافيا (${victim.name}) بنجاح وبقي في اللعب.`);
+              elimList.push([victim.id, 'قُتل بطلقة قناص الصالحين']);
+            } else {
+              HOST_ROOM.day_narration.push(`قناص الصالحين أطلق وأخطأ${healNote}؛ فخرج القناص والمواطن معاً!`);
+              if (victim) {
+                hostAddLog(`قناص الصالحين أخطأ وأصاب المواطن (${victim.name}) فخرج القناص والمواطن معاً.`);
+                elimList.push([victim.id, 'أصابه قناص الصالحين بالخطأ']);
+              }
+              if (sniperP) elimList.push([sniperP.id, 'أخطأ وأصاب مواطناً صالحاً']);
+            }
+          }
+        }
+
+        if (!HOST_ROOM.day_narration.length) {
+          HOST_ROOM.day_narration.push('مرّت الليلة بهدوء ولم تسجل أي عملية قتل.');
+        }
+        if (sil) {
+          HOST_ROOM.day_narration.push('وقامت مافيا التسكيت بإسكات أحد اللاعبين لهذا النهار.');
+        }
+
+        const seen = new Set();
+        for (const [pid, rsn] of elimList) {
+          if (!seen.has(pid)) {
+            seen.add(pid);
+            hostEliminatePlayer(pid, rsn, true);
+          }
+        }
+      }
+
+      if (HOST_ROOM.status === 'playing') {
+        HOST_ROOM.phase = 'day';
+        hostCheckWin();
+      }
+    }
+
+    function hostNextStage() {
+      if (!HOST_ROOM || HOST_ROOM.status !== 'playing' || HOST_ROOM.phase !== 'night') return;
+      const cur = hostCurrentStage();
+      if (cur === 'sniper_action' && HOST_ROOM.night_actions.sniper_target) {
+        HOST_ROOM.sniper_used = true;
+        const t = hostGetPlayer(HOST_ROOM.night_actions.sniper_target);
+        if (t) hostAddLog(`تم اعتماد طلقة قناص الصالحين الوحيدة ضد (${t.name}).`);
+      }
+      HOST_ROOM.timer_running = false;
+      HOST_ROOM.timer_end_ts = 0;
+      if (HOST_ROOM.night_stage_index + 1 < HOST_ROOM.night_stages.length) {
+        HOST_ROOM.night_stage_index++;
+        const nxt = HOST_ROOM.night_stages[HOST_ROOM.night_stage_index];
+        HOST_ROOM.timer_remaining = STAGE_INFO[nxt].duration;
+      } else {
+        hostResolveNightToDay();
+      }
+      hostBroadcastAndRender(true);
+    }
+
+    function hostStartGame() {
+      if (!HOST_ROOM || HOST_ROOM.status !== 'waiting') return;
+      if (HOST_ROOM.players.length < HOST_ROOM.total_players) {
+        return showToast(`بانتظار اكتمال العدد (${HOST_ROOM.players.length}/${HOST_ROOM.total_players}).`);
+      }
+      HOST_ROOM.status = 'countdown';
+      HOST_ROOM.countdown_end_ts = Date.now() + 10000;
+      // إزالة الغرفة من قائمة الغرف المتاحة فوراً
+      mqtt.publish(`${NS}/lobby/${HOST_ROOM.code}`, { code: HOST_ROOM.code, status: 'closed' });
+      hostBroadcastAndRender(true);
+    }
+
+    function hostStartNightTimer() {
+      if (!HOST_ROOM || HOST_ROOM.phase !== 'night' || HOST_ROOM.timer_running) return;
+      const cur = hostCurrentStage();
+      const dur = cur ? STAGE_INFO[cur].duration : 30;
+      HOST_ROOM.timer_running = true;
+      HOST_ROOM.timer_remaining = dur;
+      HOST_ROOM.timer_end_ts = Date.now() + dur * 1000;
+      hostBroadcastAndRender(true);
+    }
+
+    function hostNextNight() {
+      if (!HOST_ROOM || HOST_ROOM.phase !== 'day') return;
+      HOST_ROOM.night_number++;
+      hostSetupNight();
+      hostBroadcastAndRender(true);
+    }
+
+    function hostComputeVotes() {
+      const counts = {};
+      HOST_ROOM.players.forEach(p => { if (p.alive) counts[p.id] = 0; });
+      Object.entries(HOST_ROOM.votes).forEach(([vid, tid]) => {
+        const voter = hostGetPlayer(vid);
+        const target = hostGetPlayer(tid);
+        if (!voter || !voter.alive || !target || !target.alive) return;
+        if (HOST_ROOM.runoff_active) {
+          if (HOST_ROOM.runoff_candidates.includes(vid)) return;
+          if (!HOST_ROOM.runoff_candidates.includes(tid)) return;
+        }
+        const w = (voter.role_id === 'mayor' && voter.mayor_revealed) ? 3 : 1;
+        counts[tid] = (counts[tid] || 0) + w;
+      });
+      const eligible = HOST_ROOM.runoff_active ? HOST_ROOM.runoff_candidates : Object.keys(counts);
+      let maxV = 0, topIds = [];
+      for (const pid of eligible) {
+        const v = counts[pid] || 0;
+        if (v > maxV) { maxV = v; topIds = [pid]; }
+        else if (v === maxV && v > 0) topIds.push(pid);
+      }
+      return {
+        counts,
+        max_votes: maxV,
+        top_ids: topIds,
+        is_tie: topIds.length > 1 && maxV > 0,
+        unique_winner_id: topIds.length === 1 && maxV > 0 ? topIds[0] : null
+      };
+    }
+
+    function hostToggleVoteAll() {
+      if (!HOST_ROOM || HOST_ROOM.phase !== 'day') return;
+      HOST_ROOM.voting_open_all = !HOST_ROOM.voting_open_all;
+      HOST_ROOM.players.forEach(p => {
+        if (p.alive) {
+          if (HOST_ROOM.runoff_active && HOST_ROOM.runoff_candidates.includes(p.id)) p.can_vote = false;
+          else p.can_vote = HOST_ROOM.voting_open_all;
+        }
+      });
+      hostBroadcastAndRender(false);
+    }
+
+    function hostToggleVotePlayer(pid) {
+      if (!HOST_ROOM || HOST_ROOM.phase !== 'day') return;
+      const p = hostGetPlayer(pid);
+      if (!p || !p.alive) return;
+      if (HOST_ROOM.runoff_active && HOST_ROOM.runoff_candidates.includes(pid)) return;
+      p.can_vote = !p.can_vote;
+      const eligible = HOST_ROOM.players.filter(x => x.alive && !(HOST_ROOM.runoff_active && HOST_ROOM.runoff_candidates.includes(x.id)));
+      HOST_ROOM.voting_open_all = eligible.length ? eligible.every(x => x.can_vote) : false;
+      hostBroadcastAndRender(false);
+    }
+
+    function hostStartRunoff() {
+      const vs = hostComputeVotes();
+      if (!vs.is_tie || HOST_ROOM.runoff_active) return;
+      HOST_ROOM.runoff_active = true;
+      HOST_ROOM.runoff_candidates = [...vs.top_ids];
+      HOST_ROOM.runoff_tied_again = false;
+      HOST_ROOM.votes = {};
+      HOST_ROOM.voting_open_all = true;
+      HOST_ROOM.players.forEach(p => {
+        if (p.alive) p.can_vote = !HOST_ROOM.runoff_candidates.includes(p.id);
+      });
+      const names = HOST_ROOM.runoff_candidates.map(id => (hostGetPlayer(id) || {}).name).filter(Boolean).join(' و ');
+      hostAddAnnouncement(`🔄 بدأ التصويت الداخلي بين المتعادلين (${names})! يصوت الجميع باستثناء المتعادلين.`);
+      hostBroadcastAndRender(true);
+    }
+
+    function hostEliminateTop() {
+      const vs = hostComputeVotes();
+      if (vs.is_tie || !vs.unique_winner_id) return showToast('لا يمكن الإقصاء عند التعادل أو عدم وجود أصوات.');
+      hostEliminatePlayer(vs.unique_winner_id, `أعلى تصويت (${vs.max_votes} أصوات)`, true);
+      HOST_ROOM.votes = {};
+      HOST_ROOM.voting_open_all = false;
+      HOST_ROOM.runoff_active = false;
+      HOST_ROOM.runoff_candidates = [];
+      HOST_ROOM.players.forEach(p => { p.can_vote = false; });
+      hostBroadcastAndRender(true);
+    }
+
+    function hostDiscipline(pid, type) {
+      const p = hostGetPlayer(pid);
+      if (!p || !p.alive) return;
+      if (type === 'verbal') {
+        p.verbal_warning = true;
+        hostAddAnnouncement(`⚠️ إنذار شفوي من الحكم للاعب (${p.name}).`);
+      } else if (type === 'yellow') {
+        p.yellow_cards++;
+        if (p.yellow_cards >= 2) {
+          p.red_card = true;
+          hostAddAnnouncement(`🟥 حصل اللاعب (${p.name}) على الكرت الأصفر الثاني (كرت أحمر) وتم طرده!`);
+          hostEliminatePlayer(pid, 'كرت أحمر (كرتان أصفر)', true);
+        } else {
+          hostAddAnnouncement(`🟨 حصل اللاعب (${p.name}) على كرت أصفر من الحكم.`);
+        }
+      } else if (type === 'red') {
+        p.red_card = true;
+        hostAddAnnouncement(`🟥 حصل اللاعب (${p.name}) على كرت أحمر مباشر وتم طرده!`);
+        hostEliminatePlayer(pid, 'كرت أحمر مباشر', true);
+      }
+      hostBroadcastAndRender(true);
+    }
+
+    function hostProcessGoodBoy(targetId) {
+      if (!HOST_ROOM || !HOST_ROOM.pending_goodboy_id) return;
+      const gb = hostGetPlayer(HOST_ROOM.pending_goodboy_id);
+      HOST_ROOM.pending_goodboy_id = null;
+      if (targetId) {
+        const tp = hostGetPlayer(targetId);
+        if (tp && tp.alive) {
+          hostAddLog(`الولد الصالح (${gb.name}) فعّل قدرته واختار إخراج (${tp.name}) معه.`);
+          hostEliminatePlayer(targetId, 'اختاره الولد الصالح للخروج معه', false);
+        }
+      } else {
+        hostAddLog(`الولد الصالح (${gb.name}) اختار الخروج بمفرده.`);
+        hostAddAnnouncement(`😇 فضّل الولد الصالح (${gb.name}) الخروج بمفرده دون اصطحاب أحد.`);
+      }
+      hostCheckWin();
+      hostBroadcastAndRender(true);
+    }
+
+    function hostConfirmEndSession() {
+      closeModal('modal-end-session');
+      if (HOST_ROOM) {
+        mqtt.publish(`${NS}/lobby/${HOST_ROOM.code}`, { code: HOST_ROOM.code, status: 'closed' });
+        mqtt.publish(`${NS}/room/${HOST_ROOM.code}/pub`, { ended: true });
+        mqtt.unsubscribe(`${NS}/room/${HOST_ROOM.code}/cmd`);
+      }
+      resetToHome();
+      showToast('تم إنهاء الجلسة بنجاح.');
+    }
+
+    function hostTickLoop() {
+      if (!HOST_ROOM) return;
+      const now = Date.now();
+      if (HOST_ROOM.status === 'countdown') {
+        const rem = Math.max(0, Math.ceil((HOST_ROOM.countdown_end_ts - now) / 1000));
+        if (rem <= 0) {
+          // خلط عشوائي وتوزيع الأدوار
+          const pool = [];
+          Object.entries(HOST_ROOM.selected_roles).forEach(([rid, cnt]) => {
+            for (let i = 0; i < cnt; i++) pool.push(rid);
+          });
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          HOST_ROOM.players.forEach((p, idx) => {
+            p.role_id = pool[idx];
+            p.alive = true;
+            p.can_vote = false;
+            p.silenced = false;
+            p.mayor_revealed = false;
+            p.yellow_cards = 0;
+            p.red_card = false;
+            p.verbal_warning = false;
+            p.inherited_abilities = [];
+          });
+          HOST_ROOM.status = 'playing';
+          HOST_ROOM.night_number = 1;
+          HOST_ROOM.sniper_used = false;
+          HOST_ROOM.pending_goodboy_id = null;
+          hostSetupNight();
+          hostBroadcastAndRender(true);
+        } else if (rem !== HOST_ROOM._lastCountdown) {
+          HOST_ROOM._lastCountdown = rem;
+          hostBroadcastAndRender(false);
+        }
+      } else if (HOST_ROOM.status === 'playing' && HOST_ROOM.phase === 'night' && HOST_ROOM.timer_running) {
+        const rem = Math.max(0, Math.ceil((HOST_ROOM.timer_end_ts - now) / 1000));
+        if (rem <= 0) {
+          hostNextStage();
+        } else if (rem !== HOST_ROOM.timer_remaining) {
+          HOST_ROOM.timer_remaining = rem;
+          hostBroadcastAndRender(false);
+        }
+      }
+    }
+
+    // بناء الحالة العامة (خالية من الأدوار السرية!) والحالات الخاصة لكل لاعب
+    function buildPublicPayload() {
+      const vs = hostComputeVotes();
+      const cur = hostCurrentStage();
+      const stMeta = cur ? STAGE_INFO[cur] : null;
+      const cdRem = HOST_ROOM.status === 'countdown'
+        ? Math.max(0, Math.ceil((HOST_ROOM.countdown_end_ts - Date.now()) / 1000))
+        : 0;
+
+      return {
+        code: HOST_ROOM.code,
+        room_name: HOST_ROOM.room_name,
+        has_pin: Boolean(HOST_ROOM.pin),
+        total_players: HOST_ROOM.total_players,
+        status: HOST_ROOM.status,
+        phase: HOST_ROOM.phase,
+        night_number: HOST_ROOM.night_number,
+        countdown_remaining: cdRem,
+        current_stage: cur,
+        stage_title: stMeta ? stMeta.title : '',
+        stage_desc: stMeta ? stMeta.desc : '',
+        timer_running: HOST_ROOM.timer_running,
+        timer_remaining: HOST_ROOM.timer_remaining,
+        voting_open_all: HOST_ROOM.voting_open_all,
+        runoff_active: HOST_ROOM.runoff_active,
+        runoff_candidates: HOST_ROOM.runoff_candidates,
+        runoff_tied_again: HOST_ROOM.runoff_tied_again,
+        vote_summary: vs,
+        announcements: HOST_ROOM.announcements.slice(0, 6),
+        pending_goodboy_id: HOST_ROOM.pending_goodboy_id,
+        winner: HOST_ROOM.winner,
+        players: HOST_ROOM.players.map(p => {
+          const item = {
+            id: p.id,
+            name: p.name,
+            alive: p.alive,
+            can_vote: p.can_vote,
+            silenced: p.silenced,
+            mayor_revealed: p.mayor_revealed,
+            yellow_cards: p.yellow_cards,
+            red_card: p.red_card,
+            verbal_warning: p.verbal_warning,
+            votes_against: vs.counts[p.id] || 0
+          };
+          if ((HOST_ROOM.status === 'gameover' || !p.alive) && p.role_id) {
+            item.role_id = p.role_id;
+            item.role_name = ROLES_META[p.role_id].name;
+          } else if (p.mayor_revealed && p.role_id === 'mayor') {
+            item.role_id = 'mayor';
+            item.role_name = 'العمدة';
+          }
+          return item;
+        })
+      };
+    }
+
+    function buildPrivatePayload(p) {
+      const cur = hostCurrentStage();
+      const mafiaMates = (
+        HOST_ROOM.status === 'playing' &&
+        HOST_ROOM.phase === 'night' &&
+        cur === 'mafia_intro' &&
+        HOST_ROOM.timer_running &&
+        p.role_id &&
+        ROLES_META[p.role_id].team === 'mafia'
+      ) ? HOST_ROOM.players.filter(x => x.role_id && ROLES_META[x.role_id].team === 'mafia')
+          .map(x => ({ name: x.name, role_name: ROLES_META[x.role_id].name })) : [];
+
+      const na = HOST_ROOM.night_actions;
+      const myActive = {};
+      if (hostPlayerHasKill(p)) myActive.kill = na.kill_target;
+      if (hostPlayerHasSilence(p)) myActive.silence = na.silence_target;
+      if (p.role_id === 'doctor' && p.alive) myActive.heal = na.heal_target;
+      if (p.role_id === 'sniper' && p.alive) myActive.sniper = na.sniper_target;
+
+      return {
+        me_id: p.id,
+        role_id: p.role_id,
+        role_name: p.role_id ? ROLES_META[p.role_id].name : '',
+        role_team: p.role_id ? ROLES_META[p.role_id].team : '',
+        role_desc: p.role_id ? ROLES_META[p.role_id].desc : '',
+        inherited_abilities: [...p.inherited_abilities],
+        my_vote: HOST_ROOM.votes[p.id] || null,
+        mafia_mates: mafiaMates,
+        my_active_targets: myActive,
+        sniper_used: HOST_ROOM.sniper_used,
+        can_kill: hostPlayerHasKill(p),
+        can_silence: hostPlayerHasSilence(p)
+      };
+    }
+
+    function hostBroadcastAndRender(sendPrivates = true) {
+      if (!HOST_ROOM) return;
+      const pub = buildPublicPayload();
+      mqtt.publish(`${NS}/room/${HOST_ROOM.code}/pub`, pub);
+
+      if (sendPrivates) {
+        HOST_ROOM.players.forEach(p => {
+          if (!p.is_bot) {
+            mqtt.publish(`${NS}/room/${HOST_ROOM.code}/p/${p.token}`, {
+              type: 'private',
+              privateState: buildPrivatePayload(p)
+            });
+          }
+        });
+      }
+
+      renderHostView(pub);
+    }
+
+    function handleHostIncomingCmd(msg) {
+      if (!HOST_ROOM || !msg || !msg.action) return;
+      const replyTopic = msg.token ? `${NS}/room/${HOST_ROOM.code}/p/${msg.token}` : null;
+      const sendReply = (ok, extra = {}) => {
+        if (replyTopic) mqtt.publish(replyTopic, { type: 'reply', req_id: msg.req_id, ok, ...extra });
+      };
+
+      if (msg.action === 'join') {
+        if (HOST_ROOM.status !== 'waiting') return sendReply(false, { error: 'اللعبة بدأت بالفعل في هذه الغرفة.' });
+        const name = String(msg.name || '').trim();
+        const pin = String(msg.pin || '').trim();
+        if (!name) return sendReply(false, { error: 'يرجى كتابة اسمك أولاً.' });
+        if (HOST_ROOM.pin && pin !== HOST_ROOM.pin) return sendReply(false, { error: 'الرقم السري غير صحيح!' });
+        if (HOST_ROOM.players.length >= HOST_ROOM.total_players) return sendReply(false, { error: 'الغرفة ممتلئة بالفعل.' });
+        if (HOST_ROOM.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+          return sendReply(false, { error: 'هذا الاسم مستخدم بالفعل في الغرفة.' });
+        }
+        const newP = {
+          id: uid('p'),
+          token: msg.token,
+          name,
+          is_bot: false,
+          role_id: null,
+          alive: true,
+          can_vote: false,
+          silenced: false,
+          mayor_revealed: false,
+          yellow_cards: 0,
+          red_card: false,
+          verbal_warning: false,
+          inherited_abilities: []
+        };
+        HOST_ROOM.players.push(newP);
+        sendReply(true, { player_id: newP.id, publicState: buildPublicPayload(), privateState: buildPrivatePayload(newP) });
+        hostBroadcastAndRender(false);
+        return;
+      }
+
+      const me = HOST_ROOM.players.find(p => p.token === msg.token);
+      if (!me) return sendReply(false, { error: 'أنت غير مسجل في هذه الغرفة.' });
+
+      if (msg.action === 'sync') {
+        sendReply(true, { publicState: buildPublicPayload(), privateState: buildPrivatePayload(me) });
+        return;
+      }
+
+      if (msg.action === 'night_ability') {
+        if (!me.alive || HOST_ROOM.phase !== 'night' || !HOST_ROOM.timer_running) {
+          return sendReply(false, { error: 'القدرة مغلقة حالياً.' });
+        }
+        const ab = msg.ability;
+        const tid = msg.target_id || null;
+        const cur = hostCurrentStage();
+        if (tid !== null) {
+          const tp = hostGetPlayer(tid);
+          if (!tp || !tp.alive) return sendReply(false, { error: 'هدف غير صالح.' });
+        }
+        if (ab === 'kill' && cur === 'mafia_action' && hostPlayerHasKill(me) && tid !== me.id) {
+          HOST_ROOM.night_actions.kill_target = tid;
+          hostAddLog(tid ? `شيخ المافيا (${me.name}) اختار استهداف (${hostGetPlayer(tid).name}).` : `شيخ المافيا (${me.name}) ألغى اختياره للقتل.`);
+        } else if (ab === 'silence' && cur === 'mafia_action' && hostPlayerHasSilence(me)) {
+          HOST_ROOM.night_actions.silence_target = tid;
+          hostAddLog(tid ? `مافيا التسكيت (${me.name}) اختار إسكات (${hostGetPlayer(tid).name}).` : `مافيا التسكيت (${me.name}) ألغى اختياره للتسكيت.`);
+        } else if (ab === 'heal' && cur === 'doctor_action' && me.role_id === 'doctor') {
+          HOST_ROOM.night_actions.heal_target = tid;
+          hostAddLog(tid ? `الدكتور (${me.name}) اختار معالجة (${hostGetPlayer(tid).name}).` : `الدكتور (${me.name}) ألغى اختياره للعلاج.`);
+        } else if (ab === 'sniper' && cur === 'sniper_action' && me.role_id === 'sniper' && !HOST_ROOM.sniper_used && tid !== me.id) {
+          HOST_ROOM.night_actions.sniper_target = tid;
+          hostAddLog(tid ? `قناص الصالحين (${me.name}) يصوّب حالياً على (${hostGetPlayer(tid).name}).` : `قناص الصالحين (${me.name}) تراجع وألغى التصويب.`);
+        } else {
+          return sendReply(false, { error: 'غير مسموح بهذه القدرة الآن.' });
+        }
+        sendReply(true, { privateState: buildPrivatePayload(me) });
+        hostBroadcastAndRender(false);
+        return;
+      }
+
+      if (msg.action === 'reveal_mayor') {
+        if (!me.alive || me.role_id !== 'mayor') return sendReply(false, { error: 'للعمدة فقط.' });
+        if (!me.mayor_revealed) {
+          me.mayor_revealed = true;
+          hostAddAnnouncement(`🎖️ كشف اللاعب (${me.name}) عن كرته كـ العمدة! أصبح تصويته بـ 3 أصوات حتى نهاية الجلسة.`);
+          hostAddLog(`العمدة (${me.name}) كشف عن هويته للجميع.`);
+        }
+        hostBroadcastAndRender(true);
+        return;
+      }
+
+      if (msg.action === 'vote') {
+        if (!me.alive || HOST_ROOM.phase !== 'day' || !me.can_vote) {
+          return sendReply(false, { error: 'التصويت مغلق لك حالياً.' });
+        }
+        const tid = msg.target_id || null;
+        if (tid === null) {
+          delete HOST_ROOM.votes[me.id];
+        } else {
+          const tp = hostGetPlayer(tid);
+          if (!tp || !tp.alive) return sendReply(false, { error: 'هدف غير صالح.' });
+          if (HOST_ROOM.runoff_active && !HOST_ROOM.runoff_candidates.includes(tid)) {
+            return sendReply(false, { error: 'التصويت الداخلي للمتعادلين فقط.' });
+          }
+          HOST_ROOM.votes[me.id] = tid;
+        }
+        if (HOST_ROOM.runoff_active) {
+          HOST_ROOM.runoff_tied_again = hostComputeVotes().is_tie;
+        }
+        sendReply(true, { privateState: buildPrivatePayload(me) });
+        hostBroadcastAndRender(false);
+        return;
+      }
+
+      if (msg.action === 'goodboy_choice') {
+        if (HOST_ROOM.pending_goodboy_id !== me.id) return;
+        hostProcessGoodBoy(msg.target_id || null);
+      }
+    }
+
+    // =========================================================================
+    // 6. مسار اللاعب (الانضمام للغرف واستقبال التحديثات الحية)
+    // =========================================================================
+    function openJoinScreen() {
+      DISCOVERED_ROOMS = {};
+      goToScreen('screen-join');
+      mqtt.subscribe(`${NS}/lobby/+`);
+      renderAvailableRooms();
+      if (JOIN_PRUNE_TIMER) clearInterval(JOIN_PRUNE_TIMER);
+      JOIN_PRUNE_TIMER = setInterval(renderAvailableRooms, 2000);
+    }
+
+    function leaveJoinScreen() {
+      mqtt.unsubscribe(`${NS}/lobby/+`);
+      if (JOIN_PRUNE_TIMER) { clearInterval(JOIN_PRUNE_TIMER); JOIN_PRUNE_TIMER = null; }
+      goToScreen('screen-mode');
+    }
+
+    function renderAvailableRooms() {
+      const now = Date.now();
+      const box = document.getElementById('rooms-list-container');
+      const live = Object.values(DISCOVERED_ROOMS).filter(r => r.status === 'waiting' && (now - r.seenAt) < 9000);
+      if (!live.length) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:24px 12px; background:#060f1f; border-radius:14px; border:1px dashed #334155;">
+            <div style="font-size:32px; margin-bottom:6px;">📡</div>
+            <div style="font-weight:800; color:#cbd5e1;">لا توجد غرف متاحة حالياً</div>
+            <div style="font-size:12px; color:#64748b; margin-top:4px;">بمجرد أن ينشئ الحكم الغرفة على هاتفه، ستظهر لك هنا تلقائياً خلال ثانيتين.</div>
+          </div>
+        `;
+        return;
+      }
+      box.innerHTML = live.map(r => `
+        <div class="player-row row-between">
+          <div>
+            <div style="font-weight:900; font-size:16px;">${escapeHtml(r.room_name)} ${r.has_pin ? '🔒' : '🔓'}</div>
+            <div style="font-size:12px; color:var(--muted);">كود الغرفة: <b style="color:var(--gold);">${r.code}</b> • اللاعبون: ${r.current_players}/${r.total_players}</div>
+          </div>
+          <button class="btn btn-sky btn-sm" onclick="attemptJoinRoom('${r.code}', ${r.has_pin}, '${escapeHtml(r.room_name)}')">انضمام</button>
+        </div>
+      `).join('');
+    }
+
+    function joinByDirectCode() {
+      const code = document.getElementById('join-code-direct').value.trim();
+      if (!/^\d{4}$/.test(code)) return showToast('أدخل كود الغرفة المكون من 4 أرقام.');
+      const found = DISCOVERED_ROOMS[code];
+      attemptJoinRoom(code, found ? found.has_pin : false, found ? found.room_name : `غرفة ${code}`);
+    }
+
+    function attemptJoinRoom(code, hasPin, roomName) {
+      const name = document.getElementById('join-name-input').value.trim();
+      if (!name) return showToast('يرجى كتابة اسمك أولاً قبل الانضمام!');
+      if (!mqtt.connected) return showToast('يرجى الانتظار حتى يظهر 🟢 متصل بسيرفر الغرف.');
+      if (hasPin) {
+        PENDING_JOIN_ROOM = { code, name };
+        document.getElementById('join-pin-room-label').textContent = `الغرفة: ${roomName} (كود ${code})`;
+        document.getElementById('input-join-pin').value = '';
+        openModal('modal-join-pin');
+      } else {
+        executeJoinRoom(code, name, '');
+      }
+    }
+
+    function confirmJoinWithPin() {
+      if (!PENDING_JOIN_ROOM) return;
+      const pin = document.getElementById('input-join-pin').value.trim();
+      if (!/^\d{4}$/.test(pin)) return showToast('أدخل الرقم السري المكون من 4 أرقام.');
+      executeJoinRoom(PENDING_JOIN_ROOM.code, PENDING_JOIN_ROOM.name, pin);
+    }
+
+    let JOIN_TIMEOUT = null;
+    function executeJoinRoom(code, name, pin) {
+      const token = uid('pl');
+      CLIENT_MODE = 'player';
+      PLAYER_SESSION = { code, token, myId: '', publicState: null, privateState: null, joining: true };
+
+      mqtt.subscribe(`${NS}/room/${code}/p/${token}`);
+      mqtt.subscribe(`${NS}/room/${code}/pub`);
+
+      showToast('جاري الدخول للغرفة...');
+      setTimeout(() => {
+        mqtt.publish(`${NS}/room/${code}/cmd`, {
+          req_id: 'join_req',
+          action: 'join',
+          token,
+          name,
+          pin
+        });
+      }, 280);
+
+      clearTimeout(JOIN_TIMEOUT);
+      JOIN_TIMEOUT = setTimeout(() => {
+        if (PLAYER_SESSION.joining) {
+          PLAYER_SESSION.joining = false;
+          mqtt.unsubscribe(`${NS}/room/${code}/p/${token}`);
+          mqtt.unsubscribe(`${NS}/room/${code}/pub`);
+          CLIENT_MODE = null;
+          showToast('❌ لم ترد الغرفة! تأكد من الكود وأن الحكم ما زال داخل صالة الانتظار.');
+        }
+      }, 6500);
+    }
+
+    function playerSendCmd(action, payload = {}) {
+      if (CLIENT_MODE !== 'player' || !PLAYER_SESSION.code) return;
+      mqtt.publish(`${NS}/room/${PLAYER_SESSION.code}/cmd`, {
+        req_id: uid('r'),
+        action,
+        token: PLAYER_SESSION.token,
+        ...payload
+      });
+    }
+
+    // توجيه الرسائل الواردة من MQTT
+    mqtt.onMessage = (topic, msg) => {
+      // 1. اكتشاف الغرف المتاحة في شاشة الانضمام
+      if (topic.startsWith(`${NS}/lobby/`)) {
+        const code = topic.split('/').pop();
+        if (msg.status === 'closed') {
+          delete DISCOVERED_ROOMS[code];
+        } else if (msg.status === 'waiting') {
+          DISCOVERED_ROOMS[code] = { ...msg, seenAt: Date.now() };
+        }
+        if (!document.getElementById('screen-join').classList.contains('hidden')) {
+          renderAvailableRooms();
+        }
+        return;
+      }
+
+      // 2. أوامر اللاعبين الواردة للحكم
+      if (CLIENT_MODE === 'host' && HOST_ROOM && topic === `${NS}/room/${HOST_ROOM.code}/cmd`) {
+        handleHostIncomingCmd(msg);
+        return;
+      }
+
+      // 3. تحديثات الغرفة الواردة للاعب
+      if (CLIENT_MODE === 'player' && PLAYER_SESSION.code) {
+        if (topic === `${NS}/room/${PLAYER_SESSION.code}/pub`) {
+          if (msg.ended) {
+            showToast('🛑 تم إنهاء الجلسة من قِبل الحكم.');
+            resetToHome();
+            return;
+          }
+          PLAYER_SESSION.publicState = msg;
+          if (!PLAYER_SESSION.joining) renderPlayerView();
+        } else if (topic === `${NS}/room/${PLAYER_SESSION.code}/p/${PLAYER_SESSION.token}`) {
+          if (msg.req_id === 'join_req') {
+            clearTimeout(JOIN_TIMEOUT);
+            PLAYER_SESSION.joining = false;
+            if (!msg.ok) {
+              if ((msg.error || '').includes('الرقم السري')) {
+                // نسمح بإدخال الرقم السري إذا دخل مباشرة بالكود بدون معرفة أنها مغلقة
+                PENDING_JOIN_ROOM = { code: PLAYER_SESSION.code, name: document.getElementById('join-name-input').value.trim() };
+                document.getElementById('join-pin-room-label').textContent = `كود الغرفة: ${PLAYER_SESSION.code}`;
+                openModal('modal-join-pin');
+              }
+              mqtt.unsubscribe(`${NS}/room/${PLAYER_SESSION.code}/p/${PLAYER_SESSION.token}`);
+              mqtt.unsubscribe(`${NS}/room/${PLAYER_SESSION.code}/pub`);
+              CLIENT_MODE = null;
+              showToast('❌ ' + (msg.error || 'تعذر الانضمام للغرفة.'));
+              return;
+            }
+            closeModal('modal-join-pin');
+            mqtt.unsubscribe(`${NS}/lobby/+`);
+            if (JOIN_PRUNE_TIMER) { clearInterval(JOIN_PRUNE_TIMER); JOIN_PRUNE_TIMER = null; }
+            PLAYER_SESSION.myId = msg.player_id;
+            PLAYER_SESSION.publicState = msg.publicState;
+            PLAYER_SESSION.privateState = msg.privateState;
+            renderPlayerView();
+            return;
+          }
+          if (msg.ok === false && msg.error) {
+            showToast('⚠️ ' + msg.error);
+          }
+          if (msg.publicState) PLAYER_SESSION.publicState = msg.publicState;
+          if (msg.privateState) PLAYER_SESSION.privateState = msg.privateState;
+          if (!PLAYER_SESSION.joining) renderPlayerView();
+        }
+      }
+    };
+
+    // =========================================================================
+    // 7. رسم واجهات الحكم واللاعبين
+    // =========================================================================
+    function toggleHostRolesPanel() {
+      HOST_ROLES_VISIBLE = !HOST_ROLES_VISIBLE;
+      document.getElementById('host-roles-panel').classList.toggle('hidden', !HOST_ROLES_VISIBLE);
+      document.getElementById('host-roles-tooltip').classList.add('hidden');
+    }
+
+    function renderHostView(pub) {
+      if (pub.status === 'waiting') {
+        goToScreen('screen-lobby');
+        renderCommonLobby(pub, true);
+      } else if (pub.status === 'countdown') {
+        goToScreen('screen-countdown');
+        document.getElementById('countdown-num').textContent = pub.countdown_remaining;
+      } else if (pub.status === 'playing') {
+        goToScreen('screen-game');
+        renderGameHeader(pub, true);
+        renderHostPlayingBody(pub);
+      } else if (pub.status === 'gameover') {
+        goToScreen('screen-gameover');
+        renderGameOverScreen(pub);
+      }
+    }
+
+    function renderPlayerView() {
+      const pub = PLAYER_SESSION.publicState;
+      const priv = PLAYER_SESSION.privateState;
+      if (!pub) return;
+      if (pub.status === 'waiting') {
+        goToScreen('screen-lobby');
+        renderCommonLobby(pub, false);
+      } else if (pub.status === 'countdown') {
+        goToScreen('screen-countdown');
+        document.getElementById('countdown-num').textContent = pub.countdown_remaining;
+      } else if (pub.status === 'playing') {
+        goToScreen('screen-game');
+        renderGameHeader(pub, false);
+        renderPlayerPlayingBody(pub, priv || {});
+      } else if (pub.status === 'gameover') {
+        goToScreen('screen-gameover');
+        renderGameOverScreen(pub);
+      }
+    }
+
+    function renderCommonLobby(pub, isHost) {
+      document.getElementById('lobby-room-name').textContent = pub.room_name;
+      document.getElementById('lobby-room-code').textContent = pub.code;
+      document.getElementById('lobby-lock-badge').textContent = pub.has_pin ? '🔒 محمية برقم سري' : '🔓 مفتوحة';
+      document.getElementById('lobby-joined-count').textContent = pub.players.length;
+      document.getElementById('lobby-max-count').textContent = pub.total_players;
+      document.getElementById('btn-add-test-bot').classList.toggle('hidden', !isHost);
+
+      document.getElementById('lobby-players-grid').innerHTML = pub.players.length
+        ? pub.players.map(p => `<div class="player-row" style="text-align:center; font-weight:800; font-size:14px;">👤 ${escapeHtml(p.name)}</div>`).join('')
+        : `<div style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:13px; padding:12px;">بانتظار دخول اللاعبين من هواتفهم...</div>`;
+
+      document.getElementById('lobby-host-actions').classList.toggle('hidden', !isHost);
+      document.getElementById('lobby-player-notice').classList.toggle('hidden', isHost);
+      if (isHost) {
+        const btn = document.getElementById('btn-lobby-start');
+        btn.disabled = pub.players.length < pub.total_players;
+        btn.textContent = pub.players.length < pub.total_players
+          ? `بانتظار اكتمال العدد (${pub.players.length} من ${pub.total_players})`
+          : 'ابدأ اللعبة (توزيع الأدوار) 🚀';
+      }
+    }
+
+    function renderGameHeader(pub, isHost) {
+      const isNight = pub.phase === 'night';
+      document.getElementById('game-phase-badge').textContent = isNight ? `🌙 الليلة ${pub.night_number}` : `☀️ النهار ${pub.night_number}`;
+      document.getElementById('game-subphase-text').textContent = isNight ? pub.stage_title : (pub.runoff_active ? 'التصويت الداخلي بين المتعادلين' : 'النقاش والتصويت');
+      document.getElementById('public-announcements-box').innerHTML = pub.announcements.slice(0, 6).map(a =>
+        `<div style="background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:9px 12px; font-size:12px; font-weight:800; color:#fde68a;">${escapeHtml(a.text)}</div>`
+      ).join('');
+      document.getElementById('host-roles-btn-wrap').classList.toggle('hidden', !isHost);
+      document.getElementById('host-view').classList.toggle('hidden', !isHost);
+      document.getElementById('player-view').classList.toggle('hidden', isHost);
+    }
+
+    function renderHostPlayingBody(pub) {
+      const isNight = pub.phase === 'night';
+      if (!TOOLTIP_SHOWN) {
+        TOOLTIP_SHOWN = true;
+        HOST_ROLES_VISIBLE = true;
+        const tip = document.getElementById('host-roles-tooltip');
+        tip.classList.remove('hidden');
+        setTimeout(() => tip.classList.add('hidden'), 5000);
+      }
+      document.getElementById('host-roles-panel').classList.toggle('hidden', !HOST_ROLES_VISIBLE);
+
+      document.getElementById('host-roles-grid').innerHTML = HOST_ROOM.players.map(p => {
+        const r = ROLES_META[p.role_id];
+        const inh = p.inherited_abilities.map(ab => ab === 'kill' ? '🔫 ورث القتل' : '🤫 ورث التسكيت').join(' • ');
+        return `
+          <div class="player-row row-gap ${p.alive ? '' : 'dead'}" style="padding:8px 10px;">
+            <div class="portrait-box" style="width:42px; height:42px;">${ROLE_SVGS[p.role_id] || ''}</div>
+            <div style="flex:1;">
+              <div style="font-weight:900; font-size:13px;">${escapeHtml(p.name)} ${p.alive ? '' : '<span style="color:#fb7185;">(مقصى)</span>'}</div>
+              <div style="font-size:12px; color:var(--gold); font-weight:800;">${r.name}</div>
+              ${inh ? `<div style="font-size:11px; color:#f43f5e; font-weight:800;">${inh}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('host-goodboy-wait').classList.toggle('hidden', !HOST_ROOM.pending_goodboy_id);
+
+      document.getElementById('host-night-panel').classList.toggle('hidden', !isNight);
+      if (isNight) {
+        document.getElementById('host-night-title').textContent = pub.stage_title;
+        document.getElementById('host-night-desc').textContent = pub.stage_desc;
+        document.getElementById('host-timer-num').textContent = pub.timer_remaining;
+        const startBtn = document.getElementById('btn-host-start-timer');
+        startBtn.disabled = pub.timer_running;
+        startBtn.textContent = pub.timer_running ? '⏳ المؤقت يعمل الآن...' : `▶ ابدأ المؤقت (${pub.timer_remaining} ثواني)`;
+
+        const na = HOST_ROOM.night_actions;
+        const pname = id => { const x = hostGetPlayer(id); return x ? escapeHtml(x.name) : 'لم يتم الاختيار'; };
+        document.getElementById('host-active-picks').innerHTML = `
+          <div>🔫 شيخ المافيا: <b style="color:#fda4af;">${pname(na.kill_target)}</b></div>
+          <div>🤫 مافيا التسكيت: <b style="color:#fcd34d;">${pname(na.silence_target)}</b></div>
+          <div>🩺 الدكتور: <b style="color:#6ee7b7;">${pname(na.heal_target)}</b></div>
+          <div>🎯 القناص: <b style="color:#7dd3fc;">${na.sniper_target ? pname(na.sniper_target) : (HOST_ROOM.sniper_used ? 'استنفد طلقته' : 'لم يتم الاختيار')}</b></div>
+        `;
+      }
+
+      document.getElementById('host-day-panel').classList.toggle('hidden', isNight);
+      if (!isNight) {
+        const narr = HOST_ROOM.day_narration;
+        document.getElementById('host-day-narration').innerHTML = narr.length
+          ? narr.map(l => `<div style="margin-bottom:4px;">• ${escapeHtml(l)}</div>`).join('')
+          : '<div>ابدأوا النقاش الآن!</div>';
+
+        const sec = HOST_ROOM.host_secret_details;
+        document.getElementById('host-secret-box').classList.toggle('hidden', !sec.length);
+        document.getElementById('host-secret-list').innerHTML = sec.map(s => `<div>${escapeHtml(s)}</div>`).join('');
+
+        const togBtn = document.getElementById('btn-host-toggle-all-votes');
+        togBtn.textContent = pub.voting_open_all ? 'إيقاف التصويت للجميع' : 'تشغيل التصويت للجميع';
+        togBtn.className = pub.voting_open_all ? 'btn btn-rose btn-sm' : 'btn btn-emerald btn-sm';
+
+        document.getElementById('host-runoff-indicator').textContent = pub.runoff_active
+          ? '🔄 التصويت الداخلي مفعّل حالياً (يصوّت الجميع باستثناء المتعادلين)'
+          : 'افتح التصويت للاعبين عندما ينتهي النقاش';
+
+        const vs = pub.vote_summary;
+        const vBox = document.getElementById('host-vote-status-box');
+        const nextNightBtn = document.getElementById('btn-host-next-night');
+        nextNightBtn.classList.remove('gold-glow');
+
+        if (vs.is_tie) {
+          const tiedNames = vs.top_ids.map(id => (hostGetPlayer(id) || {}).name).filter(Boolean).join(' و ');
+          if (!pub.runoff_active) {
+            vBox.innerHTML = `
+              <div style="font-size:13px; color:#fcd34d; font-weight:800;">⚖️ تعادل في الأصوات (${vs.max_votes} أصوات) بين: ${escapeHtml(tiedNames)}. لا يمكن إقصاء أحد عند التعادل!</div>
+              <button class="btn btn-gold btn-md" onclick="hostStartRunoff()">🔄 تفعيل التصويت الداخلي بين المتعادلين</button>
+            `;
+          } else {
+            nextNightBtn.classList.add('gold-glow');
+            vBox.innerHTML = `
+              <div style="font-size:13px; color:#fda4af; font-weight:800;">⚖️ تكرر التعادل مجدداً في التصويت الداخلي بين: ${escapeHtml(tiedNames)}! لا يمكن إقصاء أحد — انتقل للّيلة التالية.</div>
+              <button class="btn btn-indigo btn-md" onclick="hostNextNight()">بدء الليلة التالية الآن 🌙</button>
+            `;
+          }
+        } else if (vs.unique_winner_id) {
+          const topP = hostGetPlayer(vs.unique_winner_id);
+          vBox.innerHTML = `
+            <div class="row-between">
+              <span style="font-size:13px; font-weight:800;">الأعلى تصويتاً: <b style="color:#fda4af;">${escapeHtml(topP.name)}</b> (${vs.max_votes} أصوات)</span>
+              <button class="btn btn-rose btn-sm" onclick="hostEliminateTop()">فصل الأعلى تصويتاً 🔨</button>
+            </div>
+          `;
+        } else {
+          vBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">لم تُسجَّل أصوات بعد في هذه الجولة.</div>`;
+        }
+      }
+
+      document.getElementById('host-night-log').innerHTML = HOST_ROOM.night_log.length
+        ? HOST_ROOM.night_log.map(l => `<div style="margin-bottom:4px;">${escapeHtml(l)}</div>`).join('')
+        : '<div style="color:#64748b;">لم تُسجل أحداث بعد...</div>';
+
+      document.getElementById('host-players-list').innerHTML = HOST_ROOM.players.map(p => {
+        const r = ROLES_META[p.role_id];
+        const votesAgainst = pub.vote_summary.counts[p.id] || 0;
+        const isTied = pub.runoff_active && pub.runoff_candidates.includes(p.id);
+        const badges = [
+          p.mayor_revealed ? '🎖️ عمدة (3 أصوات)' : '',
+          p.silenced ? '🤫 مسكت' : '',
+          p.verbal_warning ? '⚠️ إنذار شفوي' : '',
+          p.yellow_cards > 0 ? `🟨 (${p.yellow_cards})` : '',
+          p.red_card ? '🟥 مطرود' : '',
+          isTied ? '⚖️ متعادل' : ''
+        ].filter(Boolean).join(' • ');
+
+        return `
+          <div class="player-row ${p.alive ? '' : 'dead'} stack" style="gap:8px;">
+            <div class="row-between">
+              <div>
+                <span style="font-weight:900; font-size:15px;">${escapeHtml(p.name)}</span>
+                <span style="font-size:12px; color:var(--gold); font-weight:800; margin-right:6px;">(${r.name})</span>
+                ${!p.alive ? '<span style="font-size:12px; color:#fb7185; font-weight:800;">[مقصى]</span>' : ''}
+                <div style="font-size:11px; color:var(--muted); margin-top:2px;">${badges || 'لا توجد تنبيهات'}</div>
+              </div>
+              <span class="badge badge-rose">الأصوات: ${votesAgainst}</span>
+            </div>
+            ${p.alive ? `
+              <div class="row-gap" style="padding-top:6px; border-top:1px solid #1e293b;">
+                <button class="btn btn-sm ${p.can_vote ? 'btn-emerald' : 'btn-slate'}" ${isTied ? 'disabled' : ''} onclick="hostToggleVotePlayer('${p.id}')">
+                  ${isTied ? '⚖️ مستثنى بالتصويت الداخلي' : (p.can_vote ? '🗳️ التصويت مفعل' : '🚫 التصويت مغلق')}
+                </button>
+                <button class="btn btn-slate btn-sm" onclick="hostDiscipline('${p.id}', 'verbal')">⚠️ إنذار</button>
+                <button class="btn btn-sm" style="background:rgba(245,158,11,0.22); color:#fcd34d;" onclick="hostDiscipline('${p.id}', 'yellow')">🟨 أصفر</button>
+                <button class="btn btn-sm" style="background:rgba(225,29,72,0.28); color:#fda4af;" onclick="hostDiscipline('${p.id}', 'red')">🟥 أحمر</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPlayerPlayingBody(pub, priv) {
+      const me = pub.players.find(p => p.id === PLAYER_SESSION.myId);
+      if (!me) return;
+      const isNight = pub.phase === 'night';
+
+      const nightBanner = document.getElementById('player-night-banner');
+      nightBanner.classList.toggle('hidden', !isNight);
+      if (isNight) {
+        document.getElementById('player-night-title').textContent = `🌙 ${pub.stage_title}`;
+        document.getElementById('player-night-timer').textContent = pub.timer_running
+          ? `⏳ الوقت المتبقي: ${pub.timer_remaining} ثانية`
+          : 'بانتظار الحكم لتشغيل المؤقت...';
+      }
+
+      document.getElementById('player-my-name').textContent = `👤 ${me.name}`;
+      const stBadge = document.getElementById('player-my-status');
+      if (!me.alive) { stBadge.textContent = '⚰️ تم إقصاؤك'; stBadge.className = 'badge badge-rose'; }
+      else if (me.silenced) { stBadge.textContent = '🤫 مسكت نهاراً (تصوت فقط)'; stBadge.className = 'badge badge-gold'; }
+      else { stBadge.textContent = '✅ على قيد الحياة'; stBadge.className = 'badge badge-emerald'; }
+
+      document.getElementById('player-card-portrait').innerHTML = ROLE_SVGS[priv.role_id] || '';
+      document.getElementById('player-role-title').textContent = priv.role_name || '...';
+      document.getElementById('player-role-desc').textContent = priv.role_desc || '';
+      document.getElementById('player-votes-against').textContent = me.votes_against;
+
+      document.getElementById('player-inherited-badges').innerHTML = (priv.inherited_abilities || []).map(ab =>
+        `<span class="badge badge-rose">${ab === 'kill' ? '🔫 ورثت قدرة شيخ المافيا (القتل)' : '🤫 ورثت قدرة مافيا التسكيت'}</span>`
+      ).join('');
+
+      const matesBox = document.getElementById('player-mafia-mates');
+      if (priv.mafia_mates && priv.mafia_mates.length) {
+        matesBox.classList.remove('hidden');
+        matesBox.innerHTML = `🕶️ <b>زملاؤك في المافيا (تعارف لمدة 5 ثواني — القدرات مغلقة):</b><br>` +
+          priv.mafia_mates.map(m => `${escapeHtml(m.name)} (${m.role_name})`).join(' • ');
+      } else {
+        matesBox.classList.add('hidden');
+      }
+
+      if (pub.pending_goodboy_id && pub.pending_goodboy_id === me.id) {
+        const aliveTargets = pub.players.filter(p => p.alive);
+        document.getElementById('goodboy-targets-list').innerHTML = aliveTargets.map(t => `
+          <button class="player-row row-between" style="width:100%; cursor:pointer; color:#fff; font-family:inherit;" onclick="playerSendCmd('goodboy_choice', {target_id:'${t.id}'}); closeModal('modal-goodboy');">
+            <span style="font-weight:800;">👤 ${escapeHtml(t.name)}</span>
+            <span class="badge badge-rose">اصطحابه للخروج</span>
+          </button>
+        `).join('');
+        openModal('modal-goodboy');
+      } else {
+        closeModal('modal-goodboy');
+      }
+
+      // صندوق قدرات اللاعب
+      const abBox = document.getElementById('player-abilities-container');
+      let abHtml = '';
+      const active = priv.my_active_targets || {};
+      const allAlive = pub.players.filter(p => p.alive);
+      const otherAlive = pub.players.filter(p => p.alive && p.id !== me.id);
+
+      if (me.alive) {
+        if (priv.role_id === 'mayor' && !me.mayor_revealed) {
+          abHtml += `<button class="btn btn-gold btn-md" style="width:100%; margin-bottom:10px;" onclick="playerSendCmd('reveal_mayor')">🎖️ كشف كرت العمدة (تصويتي بـ 3 أصوات)</button>`;
+        } else if (priv.role_id === 'mayor' && me.mayor_revealed) {
+          abHtml += `<div class="badge badge-gold" style="margin-bottom:8px;">🎖️ كشفت هويتك — تصويتك بـ 3 أصوات حتى نهاية الجلسة</div>`;
+        }
+        if (isNight && pub.timer_running) {
+          if (pub.current_stage === 'mafia_action' && priv.can_kill) {
+            abHtml += buildNightPickUI('kill', '🔫 اختر ضحية القتل الليلة:', otherAlive, active.kill, 'selected-rose', me.id);
+          }
+          if (pub.current_stage === 'mafia_action' && priv.can_silence) {
+            abHtml += buildNightPickUI('silence', '🤫 اختر لاعباً لإسكاته (يمكنك اختيار نفسك):', allAlive, active.silence, 'selected-gold', me.id);
+          }
+          if (pub.current_stage === 'doctor_action' && priv.role_id === 'doctor') {
+            abHtml += buildNightPickUI('heal', '🩺 اختر لاعباً لمعالجته الليلة:', allAlive, active.heal, 'selected-emerald', me.id);
+          }
+          if (pub.current_stage === 'sniper_action' && priv.role_id === 'sniper' && !priv.sniper_used) {
+            abHtml += buildNightPickUI('sniper', '🎯 صوّب طلقتك الوحيدة (تُستهلك فقط عند انتهاء المؤقت):', otherAlive, active.sniper, 'selected-sky', me.id);
+          }
+        }
+      }
+      abBox.innerHTML = abHtml;
+      abBox.classList.toggle('hidden', !abHtml);
+
+      // التصويت السفلي
+      const voteBtn = document.getElementById('btn-player-vote');
+      const cancelBtn = document.getElementById('btn-player-cancel-vote');
+      const runoffNote = document.getElementById('player-runoff-note');
+      const isMeTied = pub.runoff_active && pub.runoff_candidates.includes(me.id);
+
+      if (isMeTied && !isNight) {
+        runoffNote.textContent = '⚖️ أنت ضمن المتعادلين ولا يحق لك التصويت في التصويت الداخلي.';
+        runoffNote.classList.remove('hidden');
+      } else if (pub.runoff_active && !isNight) {
+        runoffNote.textContent = '🔄 التصويت الداخلي مفتوح: اختر أحد اللاعبين المتعادلين فقط.';
+        runoffNote.classList.remove('hidden');
+      } else {
+        runoffNote.classList.add('hidden');
+      }
+
+      if (me.alive && !isNight && me.can_vote && !isMeTied) {
+        voteBtn.disabled = false;
+        voteBtn.className = 'btn btn-sky btn-lg';
+        const myTarget = pub.players.find(p => p.id === priv.my_vote);
+        if (myTarget) {
+          voteBtn.textContent = `🗳️ مصوّت على: ${myTarget.name} (تغيير)`;
+          cancelBtn.classList.remove('hidden');
+        } else {
+          voteBtn.textContent = pub.runoff_active ? '🗳️ صوّت في التصويت الداخلي' : '🗳️ اضغط هنا للتصويت';
+          cancelBtn.classList.add('hidden');
+        }
+      } else {
+        voteBtn.disabled = true;
+        voteBtn.className = 'btn btn-slate btn-lg';
+        voteBtn.textContent = !me.alive ? '⚰️ تم إقصاؤك من الجلسة' : (isMeTied ? '⚖️ مستثنى من التصويت الداخلي' : '🗳️ التصويت (مغلق حالياً من الحكم)');
+        cancelBtn.classList.add('hidden');
+      }
+
+      document.getElementById('player-public-roster').innerHTML = pub.players.map(p => {
+        const flags = [
+          p.mayor_revealed ? '🎖️ عمدة' : '',
+          p.silenced ? '🤫 مسكت' : '',
+          p.verbal_warning ? '⚠️' : '',
+          p.yellow_cards > 0 ? `🟨×${p.yellow_cards}` : '',
+          p.red_card ? '🟥' : ''
+        ].filter(Boolean).join(' ');
+        return `
+          <div class="player-row row-between ${p.alive ? '' : 'dead'}" style="padding:8px 10px; font-size:13px;">
+            <div>
+              <b>${escapeHtml(p.name)}</b> ${p.id === me.id ? '<span style="color:var(--gold);">(أنت)</span>' : ''}
+              <div style="font-size:11px; color:var(--muted);">${p.alive ? (flags || 'حي') : `مقصى ❌${p.role_name ? ' • كرته: <b style="color:var(--gold);">' + escapeHtml(p.role_name) + '</b>' : ''}`}</div>
+            </div>
+            <span class="badge badge-rose">${p.votes_against}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildNightPickUI(ability, title, list, currentId, selectedClass, myId) {
+      const chips = list.map(t => {
+        const isSel = currentId === t.id;
+        const nextVal = isSel ? 'null' : `'${t.id}'`;
+        const selfTag = t.id === myId ? ' (أنت)' : '';
+        return `<button class="target-chip ${isSel ? selectedClass : ''}" onclick="playerSendCmd('night_ability', {ability:'${ability}', target_id:${nextVal}})">${escapeHtml(t.name)}${selfTag}</button>`;
+      }).join('');
+      const cancelBtn = currentId
+        ? `<div style="margin-top:8px;"><button class="btn btn-rose btn-sm" onclick="playerSendCmd('night_ability', {ability:'${ability}', target_id:null})">❌ إلغاء الاختيار</button></div>`
+        : '';
+      return `
+        <div style="margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:800; color:#e2e8f0; margin-bottom:8px;">${title}</div>
+          <div class="row-gap" style="justify-content:center;">${chips}</div>
+          ${cancelBtn}
+        </div>
+      `;
+    }
+
+    function openPlayerVoteModal() {
+      const pub = PLAYER_SESSION.publicState;
+      const priv = PLAYER_SESSION.privateState || {};
+      if (!pub) return;
+      const me = pub.players.find(p => p.id === PLAYER_SESSION.myId);
+      if (!me || !me.alive || !me.can_vote) return;
+
+      const targets = pub.runoff_active
+        ? pub.players.filter(p => p.alive && pub.runoff_candidates.includes(p.id))
+        : pub.players.filter(p => p.alive); // التصويت على النفس مسموح
+
+      document.getElementById('modal-vote-title').textContent = pub.runoff_active ? 'التصويت الداخلي (المتعادلون فقط)' : 'اختر اللاعب للتصويت ضده';
+      document.getElementById('modal-vote-list').innerHTML = targets.map(t => {
+        const isVoted = priv.my_vote === t.id;
+        const selfTag = t.id === me.id ? ' (أنت)' : '';
+        return `
+          <button class="player-row row-between" style="width:100%; cursor:pointer; color:#fff; font-family:inherit; border-color:${isVoted ? 'var(--gold)' : '#26354d'};" onclick="playerSendCmd('vote', {target_id:${isVoted ? 'null' : `'${t.id}'`}}); closeModal('modal-vote');">
+            <span style="font-weight:800;">👤 ${escapeHtml(t.name)}${selfTag}</span>
+            <span class="badge ${isVoted ? 'badge-gold' : 'badge-sky'}">${isVoted ? '✓ مصوّت له (اضغط للإلغاء)' : 'تصويت'}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('btn-modal-cancel-vote').classList.toggle('hidden', !priv.my_vote);
+      openModal('modal-vote');
+    }
+
+    function renderGameOverScreen(pub) {
+      document.getElementById('winner-title').textContent = pub.winner ? pub.winner.title : 'انتهت الجلسة';
+      document.getElementById('winner-reason').textContent = pub.winner ? pub.winner.reason : '';
+      document.getElementById('gameover-roster').innerHTML = pub.players.map(p => `
+        <div class="row-between" style="padding:6px 4px; border-bottom:1px solid #1e293b; font-size:13px;">
+          <span><b>${escapeHtml(p.name)}</b> ${p.alive ? '(حي)' : '(مقصى)'}</span>
+          <span style="color:var(--gold); font-weight:800;">${p.role_name || ''}</span>
+        </div>
+      `).join('');
+    }
+
+    function resetToHome() {
+      if (HOST_HEARTBEAT) { clearInterval(HOST_HEARTBEAT); HOST_HEARTBEAT = null; }
+      if (HOST_TICK) { clearInterval(HOST_TICK); HOST_TICK = null; }
+      if (JOIN_PRUNE_TIMER) { clearInterval(JOIN_PRUNE_TIMER); JOIN_PRUNE_TIMER = null; }
+      if (CLIENT_MODE === 'player' && PLAYER_SESSION.code) {
+        mqtt.unsubscribe(`${NS}/room/${PLAYER_SESSION.code}/p/${PLAYER_SESSION.token}`);
+        mqtt.unsubscribe(`${NS}/room/${PLAYER_SESSION.code}/pub`);
+      }
+      HOST_ROOM = null;
+      CLIENT_MODE = null;
+      PLAYER_SESSION = { code: '', token: '', myId: '', publicState: null, privateState: null };
+      TOOLTIP_SHOWN = false;
+      goToScreen('screen-main');
+    }
+
+    // بدء الاتصال الفوري بسيرفر الغرف بمجرد فتح التطبيق
+    mqtt.connect(true);
+  </script>
+</body>
+</html>
